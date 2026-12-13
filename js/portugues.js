@@ -1,8 +1,8 @@
 // Etapas de Português: textos em dados/portugues-Nano.json.
 // Cada pergunta é uma etapa; um texto serve a várias etapas seguidas.
 // No JSON a primeira alternativa é a certa; aqui a ordem é embaralhada (sempre igual por etapa).
-import { VERSAO } from './app.js?v=0.1.0-alpha.5';
-import { rng } from './matematica.js?v=0.1.0-alpha.5';
+import { VERSAO } from './app.js?v=0.1.0-rc.1';
+import { rng } from './matematica.js?v=0.1.0-rc.1';
 
 const cache = {};
 

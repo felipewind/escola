@@ -67,10 +67,10 @@ img/                    SVGs próprios (mascotes, mapa, ícones)
 - [x] Tela de leitura + pergunta com áudio
 
 ### Fase 4 — Recompensas e acabamento
-- [ ] Capivara: acessórios nos marcos
-- [ ] Guerreiro: nível de poder, transformações, cristais, nome do guerreiro
-- [ ] Tela de pontuação/histórico
-- [ ] Revisão em celular e computador
+- [x] Capivara: acessórios nos marcos
+- [x] Guerreiro: nível de poder, transformações, cristais, nome do guerreiro
+- [x] Tela de pontuação/histórico
+- [x] Revisão em celular e computador
 
 ## Futuro
 - Mais módulos além de "Férias" e mais exercícios.

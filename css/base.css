@@ -55,7 +55,8 @@ h2 { font-size: 1.25rem; }
 }
 .btn-icone:hover { background: rgba(0, 0, 0, .06); }
 
-.grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.grade { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.grade > * { flex: 1 1 150px; max-width: 220px; }
 .cartao {
   background: var(--fundo-2); border: 3px solid var(--borda); border-radius: var(--raio);
   padding: 1rem; text-align: center; text-decoration: none; box-shadow: var(--sombra);
@@ -162,6 +163,40 @@ a.no:hover, a.no:focus-visible { outline: 3px solid var(--texto); outline-offset
 .alternativas.texto .alt { font-size: 1.1rem; min-height: 56px; text-align: left; display: flex; align-items: center; gap: .7rem; }
 .alt .letra { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--primaria); color: var(--primaria-texto); font-size: 1rem; }
 .alt.certa .letra { background: #fff; color: #2e8b57; }
+
+/* ---------- Conquistas e recompensas ---------- */
+.golpe { display: inline-block; margin-top: .3rem; font-size: 1.35rem; color: var(--primaria); text-transform: uppercase; letter-spacing: .5px; animation: comemora .6s ease-in-out 2; }
+.painel { background: var(--fundo-2); border-radius: var(--raio); box-shadow: var(--sombra); padding: 1rem 1.2rem; margin: 1rem 0; }
+.painel h2 { margin: .2rem 0 .8rem; }
+.conquista { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.conquista img { width: 140px; height: 140px; }
+.conquista p { margin: .3rem 0; }
+.titulo-conquista { font-size: 1.4rem; font-weight: 700; }
+.poder { font-size: 1.2rem; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.numeros div { background: var(--fundo-2); border-radius: var(--raio); box-shadow: var(--sombra); padding: .7rem .3rem; text-align: center; display: flex; flex-direction: column; }
+.numeros b { font-size: 1.4rem; color: var(--primaria); }
+.numeros span { font-size: .85rem; color: var(--suave); }
+.grade-premios { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .7rem; }
+.premio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .2rem; padding: .6rem .3rem; border: 2px solid var(--borda); border-radius: var(--raio); font-weight: 700; font-size: .9rem; }
+.premio img { width: 70px; height: 70px; }
+.premio .emoji { font-size: 2.4rem; }
+.premio small { font-weight: 400; color: var(--suave); }
+.premio.bloqueado img, .premio.bloqueado .emoji { filter: grayscale(1) brightness(.6); opacity: .5; }
+.linha-cristais { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; font-weight: 700; }
+.cristal { width: 30px; height: 36px; margin: 0 2px; }
+.cristal:not(.apagado) { filter: drop-shadow(0 0 4px rgba(255, 255, 255, .5)); }
+.linha-jornada { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: .6rem; text-decoration: none; padding: .4rem 0; font-weight: 700; }
+.linha-jornada .barra { margin: 0; max-width: none; }
+.linha-jornada small { color: var(--suave); white-space: nowrap; }
+.historico { list-style: none; padding: 0; margin: 0; }
+.historico li { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--borda); }
+.historico small { color: var(--suave); }
+@media (max-width: 480px) {
+  .numeros { grid-template-columns: repeat(2, 1fr); }
+  .linha-jornada { grid-template-columns: 1fr auto; }
+  .linha-jornada .barra { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* ---------- Explicação animada ---------- */
 .explica { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding: 1rem; overflow-y: auto; }

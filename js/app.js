@@ -1,15 +1,16 @@
 // Rotas (#hash) e telas.
-import * as progresso from './progresso.js?v=0.1.0-alpha.5';
-import * as audio from './audio.js?v=0.1.0-alpha.5';
-import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-alpha.5';
-import { mapa } from './jornada.js?v=0.1.0-alpha.5';
-import { obterEtapa } from './portugues.js?v=0.1.0-alpha.5';
-import * as soma from './explicacoes/soma.js?v=0.1.0-alpha.5';
-import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-alpha.5';
-import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-alpha.5';
-import * as divisao from './explicacoes/divisao.js?v=0.1.0-alpha.5';
+import * as progresso from './progresso.js?v=0.1.0-rc.1';
+import * as audio from './audio.js?v=0.1.0-rc.1';
+import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-rc.1';
+import { mapa } from './jornada.js?v=0.1.0-rc.1';
+import { obterEtapa } from './portugues.js?v=0.1.0-rc.1';
+import * as rec from './recompensas.js?v=0.1.0-rc.1';
+import * as soma from './explicacoes/soma.js?v=0.1.0-rc.1';
+import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-rc.1';
+import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-rc.1';
+import * as divisao from './explicacoes/divisao.js?v=0.1.0-rc.1';
 
-export const VERSAO = '0.1.0-alpha.5';
+export const VERSAO = '0.1.0-rc.1';
 
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
@@ -34,7 +35,6 @@ const TEMAS = {
     mapa: 'Trilha do Lago',
     acertos: ['Muito bem!', 'Arrasou!', 'Isso mesmo!', 'Que capivara esperta!', 'Mandou bem!'],
     erro: 'Quase! Respira fundo e tenta de novo.',
-    marco: 'Você abriu um baú do tesouro! 🎁',
   },
   guerreiro: {
     nome: 'Guerreiro', img: 'img/guerreiro.svg',
@@ -43,7 +43,6 @@ const TEMAS = {
     mapa: 'Caminho do Treino',
     acertos: ['Golpe certeiro!', 'Seu poder aumentou!', 'Acertou em cheio!', 'Treino perfeito!', 'Energia no máximo!'],
     erro: 'Foi por pouco! Concentre a energia e tente de novo.',
-    marco: 'Você ganhou um cristal de poder! 💎',
   },
 };
 
@@ -91,7 +90,7 @@ function telaPerfis() {
     <div class="grade">
       ${perfis.map(p => `
         <a class="cartao" href="#/p/${p.id}">
-          <img src="${TEMAS[p.tema].img}" alt="">
+          <img src="${rec.mascoteSrc(p)}" alt="">
           <span class="titulo">${esc(p.nome)}</span>
           <span class="sub">${TEMAS[p.tema].nome}</span>
         </a>`).join('')}
@@ -149,7 +148,7 @@ function saudacao(perfil, texto) {
   const t = TEMAS[perfil.tema];
   return `
     <div class="saudacao">
-      <img class="mascote-anima" src="${t.img}" alt="${t.nome}">
+      <img class="mascote-anima" src="${rec.mascoteSrc(perfil)}" alt="${t.nome}">
       <div class="balao" data-ouvir="${esc(texto)}">${esc(texto)}</div>
     </div>`;
 }
@@ -177,8 +176,9 @@ function telaMenu(id) {
           <span class="sub">${a.sub}</span>
         </a>`).join('')}
     </div>
-    <p class="dica" style="margin-top:1rem">⭐ ${r.pontos} pontos · ✅ ${r.etapas} etapas concluídas</p>
+    <p class="dica" style="margin-top:1rem">⭐ ${r.pontos} pontos · ✅ ${r.etapas} etapas concluídas${p.tema === 'guerreiro' ? ` · ⚡ poder ${(r.pontos * 10).toLocaleString('pt-BR')}` : ''}</p>
     <div class="acoes">
+      <a class="btn" href="#/p/${p.id}/conquistas">🏆 Minhas conquistas</a>
       <a class="btn sec" href="#/">Trocar perfil</a>
       <button class="btn sec" id="apagar">Apagar perfil</button>
     </div>`);
@@ -239,7 +239,7 @@ function telaJornada(id, atividadeId, materiaId) {
     ${completa
       ? `<p class="aviso" data-ouvir="Parabéns! Você completou a jornada inteira!">🏆 Parabéns! Você completou a jornada inteira!</p>`
       : `<p class="centro"><a class="btn" href="${base}/${prog.etapaAtual}">${prog.etapaAtual === 1 ? 'Começar' : 'Continuar'}: etapa ${prog.etapaAtual} ▶</a></p>`}
-    ${mapa({ total: TOTAL_ETAPAS, etapaAtual: prog.etapaAtual, concluidas: prog.concluidas, tema: p.tema, mascote: t.img, href: e => `${base}/${e}` })}`);
+    ${mapa({ total: TOTAL_ETAPAS, etapaAtual: prog.etapaAtual, concluidas: prog.concluidas, tema: p.tema, mascote: rec.mascoteSrc(p), href: e => `${base}/${e}` })}`);
   const atual = document.getElementById('no-atual');
   if (atual && prog.etapaAtual > 5) atual.scrollIntoView({ block: 'center' });
 }
@@ -258,7 +258,7 @@ function telaExercicio(id, atividadeId, materiaId, etapa) {
     <a class="voltar" href="${base}">← Mapa</a>
     <p class="etapa-rotulo">Etapa ${etapa} de ${TOTAL_ETAPAS}${etapa % 10 === 0 ? ' · etapa especial!' : ''}</p>
     <div class="exercicio">
-      <img class="mascote-anima ex-mascote" src="${t.img}" alt="">
+      <img class="mascote-anima ex-mascote" src="${rec.mascoteSrc(c.p)}" alt="">
       <p class="enunciado" data-ouvir="${esc(`${ex.fala} ${falaAlt}`)}">${ex.enunciado.replace('?', '<span class="lacuna">?</span>')}</p>
     </div>
     <div class="alternativas">${alts.map(v => `<button type="button" class="alt" data-v="${v}">${v}</button>`).join('')}</div>
@@ -308,6 +308,8 @@ function telaExercicio(id, atividadeId, materiaId, etapa) {
   painel.addEventListener('keydown', e => { if (e.key === 'Escape') fecharExplicacao(); });
 }
 
+let sequencia = 0; // acertos seguidos de primeira (para golpes especiais)
+
 // Liga as alternativas (.alt com data-v) de um exercício: acerto, erro, pontos e avanço.
 function responder(c, etapa, prog, { certa, ajudou = () => false, aoAcertar = () => {}, dicaErro }) {
   const { p, a, m, t, base } = c;
@@ -329,11 +331,23 @@ function responder(c, etapa, prog, { certa, ajudou = () => false, aoAcertar = ()
       const pontos = jaFeita ? 0 : erros >= 2 ? 2 : erros === 1 || ajudou() ? 5 : 10;
       progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: true, pontos });
       const marco = etapa % 10 === 0 && !jaFeita;
-      if (marco) progresso.adicionarRecompensa(p.id, `${a.id}/${m.id}/marco-${etapa}`);
+      let novidade = '';
+      if (marco) {
+        const antes = rec.estado(p).marcos;
+        progresso.adicionarRecompensa(p.id, `${a.id}/${m.id}/marco-${etapa}`);
+        novidade = rec.novidadeMarco(p, antes);
+        const img = app.querySelector('.ex-mascote');
+        if (img) img.src = rec.mascoteSrc(p, antes + 1);
+      }
+      sequencia = erros === 0 ? sequencia + 1 : 0;
+      const golpe = (p.tema === 'guerreiro' ? rec.GOLPES : rec.SEQUENCIA_CAPIVARA)[sequencia];
       const frase = erros >= 2 ? 'Isso! Agora você sabe.' : t.acertos[etapa % t.acertos.length];
+      const ganho = !pontos ? '' : p.tema === 'guerreiro'
+        ? ` <b>+${pontos} pontos · ⚡ +${pontos * 10} de poder</b>`
+        : ` <b>+${pontos} pontos</b>`;
       fb.className = 'feedback acerto';
-      fb.innerHTML = `${frase}${pontos ? ` <b>+${pontos} pontos</b>` : ''}${marco ? `<br>${t.marco}` : ''}`;
-      dizer(`${frase}${marco ? ' ' + t.marco.replace(/[^\p{L}\p{N}\s!.,]/gu, '') : ''}`);
+      fb.innerHTML = `${frase}${ganho}${golpe ? `<br><span class="golpe">${golpe}</span>` : ''}${novidade ? `<br>${novidade}` : ''}`;
+      dizer(`${frase} ${golpe || ''} ${novidade.replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\p{N}\s!.,]/gu, '')}`);
       acoes.innerHTML = etapa < TOTAL_ETAPAS
         ? `<a class="btn" href="${base}/${etapa + 1}">Próxima etapa ▶</a><a class="btn sec" href="${base}">Ver mapa</a>`
         : `<a class="btn" href="${base}">🏆 Ver a jornada completa</a>`;
@@ -341,6 +355,7 @@ function responder(c, etapa, prog, { certa, ajudou = () => false, aoAcertar = ()
       acoes.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } else {
       erros++;
+      sequencia = 0;
       btn.disabled = true;
       btn.classList.add('errada');
       progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: false });
@@ -392,7 +407,7 @@ async function telaPortugues(c, etapa, prog) {
       ${htmlTexto(e.texto)}
     </article>
     <div class="pergunta">
-      <img class="mascote-anima ex-mascote" src="${t.img}" alt="">
+      <img class="mascote-anima ex-mascote" src="${rec.mascoteSrc(c.p)}" alt="">
       <p data-ouvir="${esc(falaPergunta)}">${esc(e.pergunta)}</p>
     </div>
     <div class="alternativas texto">${alts.map((v, i) => `<button type="button" class="alt" data-v="${esc(v)}"><span class="letra">${'ABCD'[i]}</span>${esc(v)}</button>`).join('')}</div>
@@ -401,6 +416,106 @@ async function telaPortugues(c, etapa, prog) {
   responder(c, etapa, prog, {
     certa: e.resposta,
     dicaErro: 'A resposta certa está brilhando. Leia o texto de novo e depois toque nela para continuar.',
+  });
+}
+
+function telaConquistas(id) {
+  const p = comPerfil(id);
+  if (!p) return;
+  const t = TEMAS[p.tema];
+  const r = progresso.resumo(p.id);
+  const est = rec.estado(p);
+  const guerreiro = p.tema === 'guerreiro';
+  const fmt = n => n.toLocaleString('pt-BR');
+  const taxa = r.acertos + r.erros ? Math.round((r.acertos / (r.acertos + r.erros)) * 100) : 0;
+
+  let destaque, colecao;
+  if (guerreiro) {
+    const atual = rec.transformacao(est.marcos);
+    const prox = rec.TRANSFORMACOES.find(x => x.marcos > est.marcos);
+    destaque = `
+      <p class="titulo-conquista">${esc(p.nomeGuerreiro || p.nome)}</p>
+      <p>Forma: <b>${atual.nome}</b></p>
+      <p class="poder">⚡ Nível de poder: <b>${fmt(est.poder)}</b></p>
+      <p class="dica">${prox ? `Próxima transformação (${prox.nome}) com ${prox.marcos} cristais.` : 'Você alcançou a forma máxima!'}</p>`;
+    colecao = `
+      <h2>💎 Cristais de poder (${est.marcos} de 20)</h2>
+      ${rec.JORNADAS.map(j => `
+        <div class="linha-cristais"><span>${j.nome}</span><div>${[10, 20, 30, 40, 50].map(e =>
+          rec.svgCristal(j.cor, j.claro, !est.marcosLista.includes(`${j.id}/marco-${e}`))).join('')}</div></div>`).join('')}
+      <h2>🔥 Transformações</h2>
+      <div class="grade-premios">${rec.TRANSFORMACOES.map(x => `
+        <div class="premio ${est.marcos >= x.marcos ? '' : 'bloqueado'}">
+          <img src="${rec.mascoteSrc(p, x.marcos)}" alt="">
+          <span>${x.nome}</span><small>${est.marcos >= x.marcos ? 'Conquistada' : `🔒 ${x.marcos} cristais`}</small>
+        </div>`).join('')}</div>`;
+  } else {
+    destaque = `
+      <p class="titulo-conquista">${esc(p.nome)}</p>
+      <p>🎁 Baús abertos: <b>${est.marcos}</b> de 20</p>
+      <p class="dica">Cada baú aparece a cada 10 etapas de uma jornada.</p>`;
+    colecao = `
+      <h2>🎒 Acessórios da capivara</h2>
+      <div class="grade-premios">${rec.ACESSORIOS.map(x => `
+        <div class="premio ${est.marcos >= x.marcos ? '' : 'bloqueado'}">
+          <span class="emoji">${x.emoji}</span>
+          <span>${x.nome}</span><small>${est.marcos >= x.marcos ? 'Conquistado' : `🔒 ${x.marcos} baús`}</small>
+        </div>`).join('')}</div>`;
+  }
+
+  const jornadas = rec.JORNADAS.map(j => {
+    const [ativ, mat] = j.id.split('/');
+    return { ...j, ativ, mat, prog: progresso.obterProgresso(p.id, ativ, mat) };
+  });
+  const historico = jornadas
+    .flatMap(j => j.prog.historico.map(h => ({ ...h, nome: j.nome })))
+    .sort((x, y) => y.data.localeCompare(x.data))
+    .slice(0, 10);
+  const dataCurta = iso => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+  render(`
+    <a class="voltar" href="#/p/${p.id}">← Atividades</a>
+    <h1 data-ouvir="Minhas conquistas">🏆 Minhas conquistas</h1>
+    <section class="painel conquista">
+      <img class="mascote-anima" src="${rec.mascoteSrc(p)}" alt="${t.nome}">
+      <div>${destaque}</div>
+    </section>
+    <section class="numeros">
+      <div><b>${fmt(r.pontos)}</b><span>pontos</span></div>
+      <div><b>${r.etapas}</b><span>etapas</span></div>
+      <div><b>${r.acertos}</b><span>acertos</span></div>
+      <div><b>${taxa}%</b><span>de acerto</span></div>
+    </section>
+    <section class="painel">${colecao}</section>
+    <section class="painel">
+      <h2>🗺️ Jornadas</h2>
+      ${jornadas.map(j => `
+        <a class="linha-jornada" href="#/p/${p.id}/${j.ativ}/${j.mat}">
+          <span>${j.nome}</span>
+          <span class="barra"><span style="width:${(j.prog.concluidas.length / TOTAL_ETAPAS) * 100}%"></span></span>
+          <small>${j.prog.concluidas.length}/${TOTAL_ETAPAS} · ⭐ ${j.prog.pontos}</small>
+        </a>`).join('')}
+    </section>
+    <section class="painel">
+      <h2>📜 Últimas respostas</h2>
+      ${historico.length ? `<ul class="historico">${historico.map(h => `
+        <li><span>${h.acertou ? '✅' : '❌'}</span><span>${h.nome} · etapa ${h.etapa}</span><small>${dataCurta(h.data)}</small></li>`).join('')}</ul>`
+        : '<p class="dica">Ainda não há respostas. Bora começar uma jornada!</p>'}
+    </section>
+    <form class="form" id="f-editar" autocomplete="off">
+      <h2 style="margin:0">✏️ Editar perfil</h2>
+      <label>Nome <input type="text" name="nome" maxlength="30" required value="${esc(p.nome)}"></label>
+      ${guerreiro ? `<label>Nome do guerreiro <input type="text" name="nomeGuerreiro" maxlength="30" placeholder="Ex.: Trovão Veloz" value="${esc(p.nomeGuerreiro || '')}"></label>` : ''}
+      <button class="btn" type="submit">Salvar</button>
+      <p class="feedback acerto" id="salvo" aria-live="polite"></p>
+    </form>`);
+  const f = document.getElementById('f-editar');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.nome.value.trim()) return f.nome.focus();
+    progresso.atualizarPerfil(p.id, { nome: f.nome.value, ...(guerreiro ? { nomeGuerreiro: f.nomeGuerreiro.value } : {}) });
+    telaConquistas(p.id);
+    document.getElementById('salvo').textContent = 'Perfil salvo!';
   });
 }
 
@@ -466,6 +581,7 @@ function rotear() {
   if (rota === 'novo') return telaNovoPerfil();
   if (rota === 'audio') return telaAudio();
   if (rota === 'p' && args.length === 1) return telaMenu(args[0]);
+  if (rota === 'p' && args[1] === 'conquistas') return telaConquistas(args[0]);
   if (rota === 'p' && args.length === 2) return telaMaterias(args[0], args[1]);
   if (rota === 'p' && args.length === 3) return telaJornada(args[0], args[1], args[2]);
   if (rota === 'p' && args.length === 4) return telaExercicio(args[0], args[1], args[2], Number(args[3]));
