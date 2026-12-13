@@ -1,15 +1,15 @@
 // Rotas (#hash) e telas.
-import * as progresso from './progresso.js?v=0.1.0-alpha.3';
-import * as audio from './audio.js?v=0.1.0-alpha.3';
-import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-alpha.3';
-import { mapa } from './jornada.js?v=0.1.0-alpha.3';
-import { obterEtapa } from './portugues.js?v=0.1.0-alpha.3';
-import * as soma from './explicacoes/soma.js?v=0.1.0-alpha.3';
-import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-alpha.3';
-import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-alpha.3';
-import * as divisao from './explicacoes/divisao.js?v=0.1.0-alpha.3';
+import * as progresso from './progresso.js?v=0.1.0-alpha.4';
+import * as audio from './audio.js?v=0.1.0-alpha.4';
+import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-alpha.4';
+import { mapa } from './jornada.js?v=0.1.0-alpha.4';
+import { obterEtapa } from './portugues.js?v=0.1.0-alpha.4';
+import * as soma from './explicacoes/soma.js?v=0.1.0-alpha.4';
+import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-alpha.4';
+import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-alpha.4';
+import * as divisao from './explicacoes/divisao.js?v=0.1.0-alpha.4';
 
-export const VERSAO = '0.1.0-alpha.3';
+export const VERSAO = '0.1.0-alpha.4';
 
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
@@ -99,7 +99,8 @@ function telaPerfis() {
       <a class="cartao novo" href="#/novo">
         <span class="mais">+</span><span class="titulo">Novo perfil</span>
       </a>
-    </div>`);
+    </div>
+    <p class="versao">versão ${VERSAO}</p>`);
 }
 
 function telaNovoPerfil() {
@@ -126,7 +127,8 @@ function telaNovoPerfil() {
         <input type="text" name="nomeGuerreiro" maxlength="30" placeholder="Ex.: Trovão Veloz">
       </label>
       <button class="btn" type="submit">Começar!</button>
-    </form>`);
+    </form>
+    <p class="versao">versão ${VERSAO}</p>`);
   const f = document.getElementById('f-perfil');
   const campoG = document.getElementById('campo-guerreiro');
   f.addEventListener('change', () => {
