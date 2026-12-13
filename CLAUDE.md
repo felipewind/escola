@@ -1,0 +1,24 @@
+# Regras do projeto
+
+## Git
+- Commits **somente** em nome de Felipe Wind (`git config user.name "Felipe Wind"`, `user.email "felipewind@gmail.com"`). Configure antes do primeiro commit da sessão.
+- **Nunca** adicionar `Co-Authored-By`, link de sessão ou qualquer menção ao Claude em commits, código ou arquivos.
+- Trabalhar e fazer push **direto na `main`**. Não criar branches nem pull requests.
+- Não pedir aprovação ao usuário para commit/push: executar a tarefa até o fim.
+
+## Economia de tokens
+- Respostas curtas. Ler só o necessário; editar trechos em vez de reescrever arquivos.
+- Não usar subagentes sem o usuário pedir.
+- Exercícios de matemática são gerados por código, não escritos à mão.
+
+## Conteúdo
+- Tema "Guerreiro" é **original**, no estilo anime de luta. Não usar nomes, personagens, golpes, símbolos ou arte de Dragon Ball ou de qualquer obra existente.
+- Mascotes e imagens: SVG próprio, feito no projeto.
+- Público: crianças (3º e 6º ano, Brasil). Linguagem simples, positiva, em português do Brasil.
+
+## Técnica
+- HTML, CSS e JS puros (módulos ES), sem framework e sem build. Deploy: GitHub Pages a partir da `main` (raiz).
+- Persistência só via `js/progresso.js` (localStorage hoje; Cloudflare D1 no futuro).
+
+## Andamento
+- O plano está em `PLANO.md`. Ao concluir um item, marcar `[x]` lá no mesmo commit.
