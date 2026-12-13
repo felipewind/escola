@@ -8,6 +8,8 @@ import * as subtracao from './explicacoes/subtracao.js';
 import * as multiplicacao from './explicacoes/multiplicacao.js';
 import * as divisao from './explicacoes/divisao.js';
 
+export const VERSAO = '0.1.0';
+
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
 const app = document.getElementById('app');
@@ -96,7 +98,8 @@ function telaPerfis() {
       <a class="cartao novo" href="#/novo">
         <span class="mais">+</span><span class="titulo">Novo perfil</span>
       </a>
-    </div>`);
+    </div>
+    <p class="versao">versão ${VERSAO}</p>`);
 }
 
 function telaNovoPerfil() {

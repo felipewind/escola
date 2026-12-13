@@ -188,3 +188,4 @@ a.no:hover, a.no:focus-visible { outline: 3px solid var(--texto); outline-offset
 }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.versao { position: fixed; right: .8rem; bottom: .5rem; margin: 0; font-size: .8rem; color: var(--suave); opacity: .8; }
