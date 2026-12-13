@@ -48,12 +48,12 @@ img/                    SVGs próprios (mascotes, mapa, ícones)
 
 ## Fases (uma por vez, em sequência; cada uma com commit e push na `main`)
 ### Fase 1 — Base
-- [ ] Estrutura de arquivos, `index.html`, rotas
-- [ ] Criar/escolher perfil (nome + tema)
-- [ ] Temas Capivara e Guerreiro (CSS + mascotes SVG básicos)
-- [ ] Menu de atividades (3º ano Férias, 6º ano Férias) e escolha de matéria
-- [ ] `progresso.js` com perfis e progresso
-- [ ] `audio.js` + tela de configuração de áudio
+- [x] Estrutura de arquivos, `index.html`, rotas
+- [x] Criar/escolher perfil (nome + tema)
+- [x] Temas Capivara e Guerreiro (CSS + mascotes SVG básicos)
+- [x] Menu de atividades (3º ano Férias, 6º ano Férias) e escolha de matéria
+- [x] `progresso.js` com perfis e progresso
+- [x] `audio.js` + tela de configuração de áudio
 
 ### Fase 2 — Jornada e Matemática
 - [ ] Mapa da jornada com 50 etapas (visual por tema)

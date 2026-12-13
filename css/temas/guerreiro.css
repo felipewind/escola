@@ -1,0 +1,29 @@
+/* Tema Guerreiro (original): energia, montanhas e arenas de treino. */
+body[data-tema="guerreiro"] {
+  --fundo: #1d1b33;
+  --fundo-2: #2a2748;
+  --texto: #f5f3ff;
+  --suave: #b9b4d9;
+  --primaria: #f28c28;
+  --primaria-texto: #1d1b33;
+  --secundaria: #3fa9f5;
+  --borda: #46417a;
+  --raio: 14px;
+  --sombra: 0 4px 18px rgba(63, 169, 245, .18);
+  background-image:
+    linear-gradient(160deg, transparent 70%, #2b2850 70% 78%, transparent 78%),
+    linear-gradient(200deg, transparent 75%, #24224a 75%);
+  background-attachment: fixed;
+}
+body[data-tema="guerreiro"] h1 { color: #ffd166; text-shadow: 0 0 12px rgba(242, 140, 40, .6); letter-spacing: .5px; }
+body[data-tema="guerreiro"] .btn { text-transform: uppercase; letter-spacing: .5px; }
+body[data-tema="guerreiro"] .btn-icone:hover { background: rgba(255, 255, 255, .1); }
+body[data-tema="guerreiro"] .form input[type=text],
+body[data-tema="guerreiro"] .form select,
+body[data-tema="guerreiro"] .escolha-tema .opcao { background: #1d1b33; color: var(--texto); }
+body[data-tema="guerreiro"] .cartao:hover { box-shadow: 0 0 18px rgba(63, 169, 245, .5); }
+body[data-tema="guerreiro"] .mascote-anima { animation: aura 1.6s ease-in-out infinite; }
+@keyframes aura {
+  0%, 100% { filter: drop-shadow(0 0 4px #3fa9f5); transform: translateY(0); }
+  50% { filter: drop-shadow(0 0 14px #7fd6ff); transform: translateY(-4px); }
+}

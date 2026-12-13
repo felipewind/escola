@@ -1,0 +1,17 @@
+/* Tema Capivara: fofo, cores suaves, lago e floresta. */
+body[data-tema="capivara"] {
+  --fundo: #eef8ef;
+  --fundo-2: #fffdf7;
+  --texto: #3a2f28;
+  --suave: #7a6d62;
+  --primaria: #f39c3d;
+  --primaria-texto: #fff;
+  --secundaria: #5bb5a2;
+  --borda: #d9e8d2;
+  --raio: 22px;
+  background-image:
+    radial-gradient(circle at 10% 100%, #cfe9d6 0 120px, transparent 121px),
+    radial-gradient(circle at 95% 95%, #bfe0f0 0 160px, transparent 161px);
+  background-attachment: fixed;
+}
+body[data-tema="capivara"] h1 { color: #6b4a2f; }
