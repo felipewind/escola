@@ -1,5 +1,5 @@
 // Leitura em voz alta com Web Speech API (speechSynthesis).
-import { obterConfig, salvarConfig } from './progresso.js?v=0.1.0-alpha.4';
+import { obterConfig, salvarConfig } from './progresso.js?v=0.1.0-alpha.5';
 
 const PADRAO = { ativo: false, voz: '', velocidade: 0.9 };
 const sintese = 'speechSynthesis' in window ? window.speechSynthesis : null;

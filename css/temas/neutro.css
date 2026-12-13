@@ -1,0 +1,17 @@
+/* Tema neutro: telas iniciais (escolher e criar perfil), antes de escolher Capivara ou Guerreiro. */
+body[data-tema="neutro"] {
+  --fundo: #f4f5fa;
+  --fundo-2: #ffffff;
+  --texto: #2b2d3a;
+  --suave: #6a6d7c;
+  --primaria: #5b6cff;
+  --primaria-texto: #fff;
+  --secundaria: #33b6a8;
+  --borda: #dfe2ee;
+  --raio: 18px;
+  background-image:
+    radial-gradient(circle at 8% 100%, #e4e7f6 0 120px, transparent 121px),
+    radial-gradient(circle at 96% 96%, #e9e4f4 0 150px, transparent 151px);
+  background-attachment: fixed;
+}
+body[data-tema="neutro"] h1 { color: #3b3f6b; }

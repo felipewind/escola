@@ -1,5 +1,5 @@
 // Explicação animada da multiplicação.
-import { nomes, item, aparece, passos, relogio } from './comum.js?v=0.1.0-alpha.4';
+import { nomes, item, aparece, passos, relogio } from './comum.js?v=0.1.0-alpha.5';
 
 export function explicar({ a, b, tema }) {
   const n = nomes(tema);

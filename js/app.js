@@ -1,15 +1,15 @@
 // Rotas (#hash) e telas.
-import * as progresso from './progresso.js?v=0.1.0-alpha.4';
-import * as audio from './audio.js?v=0.1.0-alpha.4';
-import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-alpha.4';
-import { mapa } from './jornada.js?v=0.1.0-alpha.4';
-import { obterEtapa } from './portugues.js?v=0.1.0-alpha.4';
-import * as soma from './explicacoes/soma.js?v=0.1.0-alpha.4';
-import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-alpha.4';
-import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-alpha.4';
-import * as divisao from './explicacoes/divisao.js?v=0.1.0-alpha.4';
+import * as progresso from './progresso.js?v=0.1.0-alpha.5';
+import * as audio from './audio.js?v=0.1.0-alpha.5';
+import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-alpha.5';
+import { mapa } from './jornada.js?v=0.1.0-alpha.5';
+import { obterEtapa } from './portugues.js?v=0.1.0-alpha.5';
+import * as soma from './explicacoes/soma.js?v=0.1.0-alpha.5';
+import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-alpha.5';
+import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-alpha.5';
+import * as divisao from './explicacoes/divisao.js?v=0.1.0-alpha.5';
 
-export const VERSAO = '0.1.0-alpha.4';
+export const VERSAO = '0.1.0-alpha.5';
 
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
@@ -54,7 +54,7 @@ function esc(t) {
 }
 
 function aplicarTema(tema) {
-  if (!TEMAS[tema]) tema = 'capivara';
+  if (!TEMAS[tema]) tema = 'neutro';
   if (document.body.dataset.tema !== tema) {
     document.body.dataset.tema = tema;
     cssTema.href = `css/temas/${tema}.css?v=${VERSAO}`;
@@ -85,8 +85,7 @@ function ir(rota) {
 function telaPerfis() {
   const perfis = progresso.listarPerfis();
   if (!perfis.length) return ir('#/novo');
-  const atual = progresso.perfilAtual();
-  aplicarTema(atual ? atual.tema : 'capivara');
+  aplicarTema('neutro');
   render(`
     <h1 data-ouvir="Quem vai estudar hoje?">Quem vai estudar hoje?</h1>
     <div class="grade">
@@ -105,7 +104,7 @@ function telaPerfis() {
 
 function telaNovoPerfil() {
   const temPerfis = progresso.listarPerfis().length > 0;
-  aplicarTema('capivara');
+  aplicarTema('neutro');
   render(`
     ${temPerfis ? '<a class="voltar" href="#/">← Voltar</a>' : ''}
     <h1 data-ouvir="Vamos criar seu perfil!">Vamos criar seu perfil!</h1>
@@ -132,7 +131,6 @@ function telaNovoPerfil() {
   const f = document.getElementById('f-perfil');
   const campoG = document.getElementById('campo-guerreiro');
   f.addEventListener('change', () => {
-    aplicarTema(f.tema.value);
     campoG.classList.toggle('oculto', f.tema.value !== 'guerreiro');
   });
   f.addEventListener('submit', e => {
@@ -408,7 +406,7 @@ async function telaPortugues(c, etapa, prog) {
 
 async function telaAudio() {
   const atual = progresso.perfilAtual();
-  aplicarTema(atual ? atual.tema : 'capivara');
+  aplicarTema(atual ? atual.tema : 'neutro');
   const c = audio.config();
   render(`
     <a class="voltar" href="javascript:history.back()">← Voltar</a>
