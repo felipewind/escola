@@ -22,3 +22,8 @@
 
 ## Andamento
 - O plano está em `PLANO.md`. Ao concluir um item, marcar `[x]` lá no mesmo commit.
+
+## Versão
+- Versionamento semântico com pré-release. Versão em `VERSAO` (`js/app.js`, usada no CSS do tema e nos JSON) e escrita fixa nos `?v=` do index.html e de todos os imports em `js/` (trocar todas de uma vez).
+- A cada entrega, incrementar o pré-release (`0.1.0-alpha.N` → `alpha.N+1`; depois beta/rc) e sempre atualizar todos os `?v=` para furar o cache.
+- Fases 1–3: `0.1.0-alpha.3`. Depois da Fase 4: `0.1.0-rc.1`. Final: `0.1.0`.

@@ -1,5 +1,5 @@
 // Explicação animada da subtração.
-import { nomes, item, aparece, passos, contaArmada, casa, relogio } from './comum.js';
+import { nomes, item, aparece, passos, contaArmada, casa, relogio } from './comum.js?v=0.1.0-alpha.3';
 
 export function explicar({ a, b, tema }) {
   const n = nomes(tema);

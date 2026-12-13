@@ -1,13 +1,14 @@
 // Etapas de Português: textos em dados/portugues-Nano.json.
 // Cada pergunta é uma etapa; um texto serve a várias etapas seguidas.
 // No JSON a primeira alternativa é a certa; aqui a ordem é embaralhada (sempre igual por etapa).
-import { rng } from './matematica.js';
+import { VERSAO } from './app.js?v=0.1.0-alpha.3';
+import { rng } from './matematica.js?v=0.1.0-alpha.3';
 
 const cache = {};
 
 async function carregar(nivel) {
   if (!cache[nivel]) {
-    cache[nivel] = fetch(`dados/portugues-${nivel}ano.json?v=0.1.0`)
+    cache[nivel] = fetch(`dados/portugues-${nivel}ano.json?v=${VERSAO}`)
       .then(r => { if (!r.ok) throw new Error('Falha ao carregar textos'); return r.json(); })
       .catch(e => { delete cache[nivel]; throw e; });
   }

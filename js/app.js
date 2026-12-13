@@ -1,13 +1,15 @@
 // Rotas (#hash) e telas.
-import * as progresso from './progresso.js';
-import * as audio from './audio.js';
-import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js';
-import { mapa } from './jornada.js';
-import { obterEtapa } from './portugues.js';
-import * as soma from './explicacoes/soma.js';
-import * as subtracao from './explicacoes/subtracao.js';
-import * as multiplicacao from './explicacoes/multiplicacao.js';
-import * as divisao from './explicacoes/divisao.js';
+import * as progresso from './progresso.js?v=0.1.0-alpha.3';
+import * as audio from './audio.js?v=0.1.0-alpha.3';
+import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-alpha.3';
+import { mapa } from './jornada.js?v=0.1.0-alpha.3';
+import { obterEtapa } from './portugues.js?v=0.1.0-alpha.3';
+import * as soma from './explicacoes/soma.js?v=0.1.0-alpha.3';
+import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-alpha.3';
+import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-alpha.3';
+import * as divisao from './explicacoes/divisao.js?v=0.1.0-alpha.3';
+
+export const VERSAO = '0.1.0-alpha.3';
 
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
@@ -55,7 +57,7 @@ function aplicarTema(tema) {
   if (!TEMAS[tema]) tema = 'capivara';
   if (document.body.dataset.tema !== tema) {
     document.body.dataset.tema = tema;
-    cssTema.href = `css/temas/${tema}.css?v=0.1.0`;
+    cssTema.href = `css/temas/${tema}.css?v=${VERSAO}`;
   }
 }
 
