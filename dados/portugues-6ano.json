@@ -1,0 +1,173 @@
+{
+  "nivel": 6,
+  "observacao": "Cada pergunta é uma etapa. A primeira alternativa é sempre a certa; o site embaralha a ordem.",
+  "textos": [
+    {
+      "titulo": "O mapa dentro do livro",
+      "texto": [
+        "Lia gostava de passar as tardes de férias na biblioteca do bairro. Numa quarta-feira, ao abrir um livro antigo sobre navegadores, encontrou uma folha dobrada entre as páginas. Era um mapa desenhado à mão, com setas, números e um X vermelho no canto.",
+        "Ela mostrou o achado para seu Antônio, o bibliotecário. Ele ajeitou os óculos, sorriu e disse que aquele mapa tinha sido feito por um grupo de crianças, muitos anos antes, durante uma gincana. O X marcava a estante de poesia.",
+        "Lia correu até lá. Atrás de alguns livros, achou uma caixinha de lata com um bilhete: “Quem chegou até aqui gosta de ler. Deixe um recado para o próximo explorador.” Lia pensou um pouco, escreveu uma mensagem e guardou a caixinha no mesmo lugar."
+      ],
+      "perguntas": [
+        { "pergunta": "Onde Lia encontrou o mapa?", "alternativas": ["Dentro de um livro antigo sobre navegadores", "Na estante de poesia", "Em uma caixinha de lata", "Na mesa do bibliotecário"] },
+        { "pergunta": "Quem tinha desenhado o mapa, segundo seu Antônio?", "alternativas": ["Um grupo de crianças, durante uma gincana", "O próprio seu Antônio", "Um navegador famoso", "A mãe de Lia"] },
+        { "pergunta": "No texto, a palavra “achado” significa:", "alternativas": ["Aquilo que foi encontrado", "Uma pessoa perdida", "Um tipo de livro", "Um pedido de ajuda"] },
+        { "pergunta": "Por que Lia escreveu uma mensagem e guardou a caixinha de novo?", "alternativas": ["Para continuar a brincadeira com o próximo leitor", "Porque o bibliotecário mandou", "Porque queria esconder o mapa para sempre", "Porque não gostou do bilhete"] },
+        { "pergunta": "Qual é a ideia principal do texto?", "alternativas": ["Uma descoberta na biblioteca liga leitores de épocas diferentes", "Lia não gosta de ler nas férias", "Mapas antigos valem muito dinheiro", "Bibliotecas devem ficar fechadas nas férias"] }
+      ]
+    },
+    {
+      "titulo": "Os manguezais",
+      "texto": [
+        "Os manguezais são ambientes que ficam onde a água do rio encontra a água do mar. Por isso, a água ali é salobra: nem tão doce quanto a do rio, nem tão salgada quanto a do mar. O solo é um lamaçal mole e escuro, pobre em oxigênio.",
+        "Mesmo assim, muitas plantas e animais vivem nesse lugar. Algumas árvores do mangue têm raízes que saem do chão e ajudam a respirar; outras têm raízes em forma de arco, que funcionam como apoio na lama. Caranguejos, peixes, ostras e aves encontram ali alimento e proteção.",
+        "Os manguezais são chamados de “berçários do mar”, porque muitos peixes e crustáceos se reproduzem e crescem entre suas raízes antes de ir para o oceano. Quando um manguezal é destruído, a pesca diminui e a costa fica mais exposta às ondas."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que a água do manguezal é chamada de salobra?", "alternativas": ["Porque mistura água doce do rio com água salgada do mar", "Porque é totalmente doce", "Porque é mais salgada que a do mar", "Porque é suja e escura"] },
+        { "pergunta": "Para que servem as raízes em forma de arco?", "alternativas": ["Para dar apoio à árvore na lama", "Para guardar água doce", "Para atrair caranguejos", "Para produzir frutos"] },
+        { "pergunta": "Por que os manguezais são chamados de “berçários do mar”?", "alternativas": ["Porque muitos animais marinhos nascem e crescem ali", "Porque têm muitas crianças brincando", "Porque o mar nasce dentro deles", "Porque lá só vivem filhotes de aves"] },
+        { "pergunta": "Segundo o texto, o que acontece quando um manguezal é destruído?", "alternativas": ["A pesca diminui e a costa fica mais exposta às ondas", "A água do mar fica doce", "Aparecem mais caranguejos", "O rio deixa de existir"] },
+        { "pergunta": "Qual é o principal objetivo deste texto?", "alternativas": ["Informar sobre o manguezal e sua importância", "Contar uma aventura no mar", "Convencer o leitor a comprar ostras", "Ensinar a pescar caranguejo"] }
+      ]
+    },
+    {
+      "titulo": "A fila da padaria",
+      "texto": [
+        "Todo domingo, às sete da manhã, a fila da padaria do seu Joaquim já dobra a esquina. Quem passa de carro deve achar que estão distribuindo pão de graça. Não estão. O pão é cobrado, sim, e nem é o mais barato do bairro.",
+        "O segredo é outro. Seu Joaquim sabe o nome de todo mundo. Pergunta pela perna do senhor Valdir, pela prova da Clara, pelo cachorro da dona Tereza. Enquanto embrulha os pãezinhos, conta uma piada velha que todo mundo já conhece e, mesmo assim, todo mundo ri.",
+        "Outro dia, abriram um mercado enorme a duas quadras dali, com pão quentinho a qualquer hora. Fiquei curioso para ver se a fila do seu Joaquim ia encolher. No domingo seguinte, fui conferir: ela continuava dobrando a esquina."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que alguém que passa de carro poderia achar que o pão é de graça?", "alternativas": ["Porque a fila é muito grande", "Porque há uma placa dizendo isso", "Porque seu Joaquim distribui pão na rua", "Porque a padaria está fechada"] },
+        { "pergunta": "Segundo o texto, qual é o “segredo” da padaria?", "alternativas": ["O carinho e a atenção do seu Joaquim com os clientes", "O pão mais barato do bairro", "O horário de funcionamento", "As promoções de domingo"] },
+        { "pergunta": "A expressão “a fila dobra a esquina” quer dizer que:", "alternativas": ["A fila é tão longa que passa para a outra rua", "A fila fica dobrada no chão", "As pessoas entram pela esquina", "A padaria fica dentro de uma esquina"] },
+        { "pergunta": "O que podemos concluir sobre o mercado novo?", "alternativas": ["Ele não conseguiu tirar os clientes do seu Joaquim", "Ele fechou a padaria", "Ele vende pão mais caro", "Ele contratou seu Joaquim"] },
+        { "pergunta": "Quem conta essa história?", "alternativas": ["Um morador do bairro que observa a padaria", "O próprio seu Joaquim", "O dono do mercado novo", "A dona Tereza"] }
+      ]
+    },
+    {
+      "titulo": "Estudantes transformam terreno em horta",
+      "texto": [
+        "Alunos do 6º ano de uma escola municipal transformaram um terreno abandonado ao lado da quadra em uma horta comunitária. O projeto começou em março, depois que a turma estudou, nas aulas de Ciências, de onde vêm os alimentos.",
+        "No início, o espaço estava cheio de entulho e mato. Com a ajuda de pais, professores e moradores, os estudantes limparam a área, prepararam canteiros e plantaram alface, couve, cebolinha e ervas para chá. A água da chuva é recolhida do telhado em grandes baldes e usada na irrigação.",
+        "Hoje, parte da colheita vai para a merenda da escola e o restante é dividido entre as famílias do bairro. “A gente aprendeu que cuidar da terra dá trabalho, mas vale a pena”, contou uma das alunas. A diretora pretende ampliar a horta no próximo ano."
+      ],
+      "perguntas": [
+        { "pergunta": "Este texto é principalmente:", "alternativas": ["Uma notícia", "Um poema", "Uma receita", "Uma fábula"] },
+        { "pergunta": "O que motivou o início do projeto?", "alternativas": ["Uma aula de Ciências sobre a origem dos alimentos", "Um pedido da prefeitura", "Uma reclamação dos moradores", "Uma competição entre escolas"] },
+        { "pergunta": "Como a horta é regada?", "alternativas": ["Com água da chuva recolhida do telhado", "Com água comprada em garrafas", "Com a mangueira da quadra", "Ninguém precisa regar"] },
+        { "pergunta": "Na frase da aluna, o que ela quis dizer com “vale a pena”?", "alternativas": ["Que o esforço traz um bom resultado", "Que a horta custa caro", "Que é preciso usar canetas", "Que o trabalho é castigo"] },
+        { "pergunta": "Qual informação mostra que o projeto deve continuar?", "alternativas": ["A diretora pretende ampliar a horta no próximo ano", "O terreno tinha entulho e mato", "Os pais ajudaram na limpeza", "O projeto começou em março"] }
+      ]
+    },
+    {
+      "titulo": "O tatu e a coruja",
+      "texto": [
+        "Um tatu muito orgulhoso vivia dizendo aos outros bichos que sua carapaça era a mais forte da mata. “Nada me atravessa!”, repetia, batendo no próprio casco.",
+        "Certa noite, uma tempestade derrubou árvores e encheu os buracos de água. O tatu, fechado em sua carapaça, não conseguia enxergar para onde ia e acabou preso entre dois galhos. Gritou por socorro durante muito tempo.",
+        "Quem o ouviu foi a coruja, que enxerga bem no escuro. Ela chamou o tamanduá, que, com suas garras, afastou os galhos. Livre, o tatu ficou em silêncio por um bom tempo. Depois, agradeceu e disse: “Minha carapaça me protege, mas foram os olhos de uma e a força do outro que me salvaram.”"
+      ],
+      "perguntas": [
+        { "pergunta": "Qual era o defeito do tatu no começo da história?", "alternativas": ["Ser orgulhoso demais", "Ser medroso", "Ser preguiçoso", "Ser mentiroso"] },
+        { "pergunta": "Por que a coruja conseguiu encontrar o tatu?", "alternativas": ["Porque enxerga bem no escuro", "Porque estava presa com ele", "Porque é muito forte", "Porque o tatu foi até a árvore dela"] },
+        { "pergunta": "Por que o tatu “ficou em silêncio por um bom tempo”?", "alternativas": ["Porque estava refletindo sobre o que aconteceu", "Porque tinha perdido a voz", "Porque estava dormindo", "Porque estava bravo com a coruja"] },
+        { "pergunta": "Qual é a moral desta fábula?", "alternativas": ["Ninguém é forte sozinho; todos precisam uns dos outros", "Quem tem casco forte não precisa de ninguém", "É perigoso sair em noites de chuva", "Corujas são mais espertas que tatus"] },
+        { "pergunta": "Por que este texto é uma fábula?", "alternativas": ["Tem animais que falam e termina com um ensinamento", "Informa dados científicos sobre tatus", "É escrito em versos com rimas", "Conta uma notícia real do jornal"] }
+      ]
+    },
+    {
+      "titulo": "Carta para a prima",
+      "texto": [
+        "Porto Alegre, 10 de janeiro.",
+        "Querida Júlia,",
+        "Estou com saudade! Aqui as férias estão bem diferentes do que eu imaginava. Lembra que eu reclamei que ia passar janeiro inteiro na cidade? Pois é: o clube do bairro abriu uma oficina de robótica, e eu me inscrevi meio sem vontade. Agora não quero perder nenhuma aula.",
+        "Na semana passada, montamos um carrinho que desvia de obstáculos sozinho. O meu bateu umas dez vezes na parede antes de funcionar, mas, quando finalmente deu certo, a turma inteira bateu palmas. Fiquei vermelho como um tomate!",
+        "E você? Já aprendeu a nadar sem boia? Manda notícias e uma foto da praia.",
+        "Um abraço apertado do seu primo,",
+        "Rafael"
+      ],
+      "perguntas": [
+        { "pergunta": "Quem escreveu a carta e para quem?", "alternativas": ["Rafael escreveu para a prima Júlia", "Júlia escreveu para o primo Rafael", "Rafael escreveu para o professor", "A mãe de Rafael escreveu para Júlia"] },
+        { "pergunta": "Como Rafael se sentia antes da oficina começar?", "alternativas": ["Chateado por ficar na cidade nas férias", "Animado para viajar", "Com medo de robôs", "Cansado da praia"] },
+        { "pergunta": "O que quer dizer “fiquei vermelho como um tomate”?", "alternativas": ["Ficou envergonhado", "Ficou doente", "Pegou muito sol", "Ficou com raiva"] },
+        { "pergunta": "O que podemos deduzir sobre onde Júlia está passando as férias?", "alternativas": ["Ela está perto do mar", "Ela está em Porto Alegre", "Ela está na oficina de robótica", "Ela está em casa sem sair"] },
+        { "pergunta": "Qual parte da carta indica o lugar e a data em que foi escrita?", "alternativas": ["O começo: “Porto Alegre, 10 de janeiro”", "A despedida: “Um abraço apertado”", "A pergunta sobre a boia", "A assinatura: “Rafael”"] }
+      ]
+    },
+    {
+      "titulo": "A viagem de uma gota",
+      "texto": [
+        "A água que você bebe hoje pode ter caído como chuva em outro continente ou ter feito parte de uma geleira há milhares de anos. Isso acontece porque a água do planeta está sempre em movimento, em um caminho chamado ciclo da água.",
+        "Com o calor do Sol, a água de rios, lagos e oceanos evapora, isto é, passa do estado líquido para o gasoso e sobe para a atmosfera. Lá em cima, onde a temperatura é mais baixa, o vapor se condensa e forma gotinhas que se juntam nas nuvens. Quando as gotas ficam pesadas, caem como chuva, neve ou granizo: é a precipitação.",
+        "Parte dessa água escorre pela superfície até os rios; outra parte se infiltra no solo e abastece os lençóis subterrâneos. As plantas também participam: elas puxam a água pelas raízes e liberam vapor pelas folhas, num processo chamado transpiração. E assim o ciclo recomeça, sem parar."
+      ],
+      "perguntas": [
+        { "pergunta": "De acordo com o texto, o que é evaporar?", "alternativas": ["Passar do estado líquido para o gasoso", "Passar do estado gasoso para o líquido", "Cair do céu como chuva", "Entrar no solo"] },
+        { "pergunta": "Onde o vapor de água se condensa?", "alternativas": ["No alto da atmosfera, onde é mais frio", "No fundo dos oceanos", "Dentro das raízes das plantas", "Nos lençóis subterrâneos"] },
+        { "pergunta": "Granizo, chuva e neve são exemplos de:", "alternativas": ["Precipitação", "Evaporação", "Transpiração", "Infiltração"] },
+        { "pergunta": "Por que o texto diz que a água que bebemos pode ter feito parte de uma geleira antiga?", "alternativas": ["Porque a mesma água circula pelo planeta há muito tempo", "Porque toda água vem do gelo", "Porque as geleiras ficam perto das cidades", "Porque a água da torneira é congelada"] },
+        { "pergunta": "Qual título também combinaria com este texto?", "alternativas": ["A água nunca para", "Como fazer gelo em casa", "A história das nuvens de algodão", "Por que a chuva é perigosa"] }
+      ]
+    },
+    {
+      "titulo": "O último ônibus",
+      "texto": [
+        "Quando Marina saiu do ensaio da banda, o céu já estava alaranjado. Olhou o relógio do celular: 18h52. O último ônibus para o seu bairro passava às 19h, e o ponto ficava a seis quadras dali. Ajeitou a mochila nas costas e começou a correr.",
+        "Na terceira quadra, viu um senhor parado na calçada, olhando para os lados, com uma folha de papel na mão. Ele parecia perdido. Marina hesitou. Se parasse, talvez perdesse o ônibus. Respirou fundo e perguntou se ele precisava de ajuda.",
+        "O senhor procurava a farmácia que ficava “perto da praça”. Marina conhecia o lugar e explicou o caminho, apontando a rua certa. Quando chegou ao ponto, ofegante, o ônibus já dobrava a esquina, indo embora.",
+        "Ela se sentou no banco, ligou para a mãe pedindo uma carona e ficou olhando a rua. Estranhamente, não estava nem um pouco arrependida."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que Marina começou a correr?", "alternativas": ["Tinha pouco tempo para pegar o último ônibus", "Estava atrasada para o ensaio", "Estava sendo seguida", "Queria chegar à farmácia"] },
+        { "pergunta": "No texto, “hesitou” significa que Marina:", "alternativas": ["Ficou em dúvida antes de decidir", "Saiu correndo sem pensar", "Ficou com raiva do senhor", "Caiu na calçada"] },
+        { "pergunta": "Por que o senhor parecia perdido?", "alternativas": ["Olhava para os lados com um papel na mão", "Estava chorando no meio da rua", "Pediu ajuda gritando", "Estava sentado no ponto de ônibus"] },
+        { "pergunta": "Por que Marina não estava arrependida, mesmo perdendo o ônibus?", "alternativas": ["Porque sentiu que ajudar o senhor foi a escolha certa", "Porque não gostava de andar de ônibus", "Porque sabia que haveria outro ônibus logo", "Porque queria ficar sozinha no ponto"] },
+        { "pergunta": "Qual palavra indica que Marina chegou cansada ao ponto?", "alternativas": ["Ofegante", "Alaranjado", "Estranhamente", "Perdido"] }
+      ]
+    },
+    {
+      "titulo": "Herança", "formato": "versos",
+      "texto": [
+        "Meu avô não deixou casa nem dinheiro,",
+        "deixou um jeito de olhar o céu",
+        "e adivinhar, pelo cheiro,",
+        "quando a chuva vem molhar o chapéu.",
+        "",
+        "Deixou o assobio das manhãs,",
+        "o nome secreto de cada passarinho,",
+        "a paciência das mãos anciãs",
+        "plantando muda à beira do caminho.",
+        "",
+        "Hoje eu planto, eu assobio, eu espero.",
+        "Ninguém vê, mas eu carrego a herança:",
+        "o que ele me deu foi o que eu mais quero,",
+        "e cabe inteiro numa lembrança."
+      ],
+      "perguntas": [
+        { "pergunta": "Que tipo de “herança” o avô deixou?", "alternativas": ["Ensinamentos e lembranças", "Uma casa e dinheiro", "Um chapéu e um relógio", "Uma fazenda com passarinhos"] },
+        { "pergunta": "Cada grupo de versos separado em um poema se chama:", "alternativas": ["Estrofe", "Parágrafo", "Capítulo", "Legenda"] },
+        { "pergunta": "Na expressão “mãos anciãs”, a palavra “anciãs” quer dizer:", "alternativas": ["Idosas", "Machucadas", "Pequenas", "Sujas"] },
+        { "pergunta": "Na última estrofe, o que mostra que o neto aprendeu com o avô?", "alternativas": ["Ele também planta, assobia e espera", "Ele vendeu a casa do avô", "Ele parou de olhar o céu", "Ele esqueceu o nome dos passarinhos"] },
+        { "pergunta": "Qual sentimento predomina no poema?", "alternativas": ["Carinho e saudade", "Raiva e tristeza", "Medo e susto", "Inveja e ciúme"] }
+      ]
+    },
+    {
+      "titulo": "Celular no jantar: liga ou desliga?",
+      "texto": [
+        "Em muitas casas, o jantar virou um momento silencioso. Não porque a comida esteja boa demais, mas porque cada pessoa está olhando para a própria tela. Na minha opinião, o celular deveria ficar longe da mesa durante as refeições.",
+        "O primeiro motivo é simples: o jantar costuma ser um dos poucos momentos em que a família inteira está junta. Quando cada um está em uma conversa diferente pelo telefone, ninguém conversa de verdade com quem está ao lado. Pesquisadores que estudam famílias observam que refeições com conversa ajudam as pessoas a se sentirem mais próximas.",
+        "Há quem diga que o celular é útil para mostrar uma foto ou tirar uma dúvida na hora. É verdade, e não se trata de proibir a tecnologia. Uma solução é combinar exceções: se surgir uma pergunta, alguém pesquisa rapidinho e guarda o aparelho em seguida.",
+        "Desligar o celular por meia hora não é perder nada. É ganhar tempo para ouvir histórias, rir de piadas e saber como foi o dia de quem a gente ama."
+      ],
+      "perguntas": [
+        { "pergunta": "Qual é a opinião defendida pelo autor?", "alternativas": ["O celular deveria ficar longe da mesa nas refeições", "O celular deveria ser proibido em casa", "O jantar deve ser feito em silêncio", "Cada pessoa deve jantar sozinha"] },
+        { "pergunta": "Que argumento o autor usa para defender sua opinião?", "alternativas": ["O jantar é um dos poucos momentos em que a família está junta", "O celular estraga com o vapor da comida", "Celulares são muito caros", "A comida esfria rápido"] },
+        { "pergunta": "No terceiro parágrafo, o autor:", "alternativas": ["Reconhece uma opinião contrária e propõe uma solução", "Muda de ideia e defende o celular", "Conta uma história engraçada", "Explica como funciona um celular"] },
+        { "pergunta": "Na frase “Não porque a comida esteja boa demais”, o autor usa:", "alternativas": ["Ironia, para chamar a atenção do leitor", "Uma receita de jantar", "Uma informação científica", "Uma regra da escola"] },
+        { "pergunta": "Que tipo de texto é este?", "alternativas": ["Um texto de opinião", "Uma notícia", "Um conto de fadas", "Um manual de instruções"] }
+      ]
+    }
+  ]
+}

@@ -149,6 +149,20 @@ a.no:hover, a.no:focus-visible { outline: 3px solid var(--texto); outline-offset
 .feedback.acerto { color: #2e8b57; }
 .feedback.erro { color: #c0392b; }
 
+
+/* ---------- Português: leitura + pergunta ---------- */
+.leitura { background: var(--fundo-2); border-radius: var(--raio); box-shadow: var(--sombra); padding: 1rem 1.2rem; margin: .8rem 0; font-size: 1.15rem; line-height: 1.6; }
+.leitura h2 { margin: 0 0 .5rem; text-align: center; }
+.leitura p { margin: .5rem 0; }
+.leitura .versos { text-align: center; font-style: italic; margin: .8rem 0; }
+.pergunta { display: flex; align-items: center; gap: .8rem; margin: 1rem 0; }
+.pergunta .ex-mascote { width: 64px; height: 64px; flex-shrink: 0; }
+.pergunta p { flex: 1; margin: 0; font-size: 1.25rem; font-weight: 700; background: var(--fundo-2); padding: .7rem 1rem; border-radius: var(--raio); box-shadow: var(--sombra); }
+.alternativas.texto { grid-template-columns: 1fr; max-width: 560px; }
+.alternativas.texto .alt { font-size: 1.1rem; min-height: 56px; text-align: left; display: flex; align-items: center; gap: .7rem; }
+.alt .letra { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--primaria); color: var(--primaria-texto); font-size: 1rem; }
+.alt.certa .letra { background: #fff; color: #2e8b57; }
+
 /* ---------- Explicação animada ---------- */
 .explica { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding: 1rem; overflow-y: auto; }
 .explica-caixa { background: var(--fundo-2); color: var(--texto); border-radius: var(--raio); padding: 1rem 1.2rem; max-width: 640px; width: 100%; box-shadow: var(--sombra); }

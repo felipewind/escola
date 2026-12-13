@@ -7,7 +7,7 @@ export const SIMBOLO = { soma: '+', subtracao: '−', multiplicacao: '×', divis
 const PALAVRA = { soma: 'mais', subtracao: 'menos', multiplicacao: 'vezes', divisao: 'dividido por' };
 
 // Gerador pseudoaleatório com semente (mulberry32).
-function rng(texto) {
+export function rng(texto) {
   let h = 1779033703;
   for (const c of texto) h = Math.imul(h ^ c.charCodeAt(0), 3432918353), h = (h << 13) | (h >>> 19);
   return () => {

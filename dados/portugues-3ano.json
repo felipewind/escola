@@ -1,0 +1,210 @@
+{
+  "nivel": 3,
+  "observacao": "Cada pergunta é uma etapa. A primeira alternativa é sempre a certa; o site embaralha a ordem.",
+  "textos": [
+    {
+      "titulo": "O gato Pipoca",
+      "texto": [
+        "Pipoca é um gato laranja. Ele gosta de dormir no sofá.",
+        "De manhã, Pipoca toma leite na tigela azul. À tarde, ele brinca com uma bolinha de lã."
+      ],
+      "perguntas": [
+        { "pergunta": "Qual é a cor do gato Pipoca?", "alternativas": ["Laranja", "Preto", "Branco"] },
+        { "pergunta": "Onde Pipoca gosta de dormir?", "alternativas": ["No sofá", "Na cama", "No jardim"] },
+        { "pergunta": "Com o que Pipoca brinca à tarde?", "alternativas": ["Com uma bolinha de lã", "Com um carrinho", "Com uma pena"] }
+      ]
+    },
+    {
+      "titulo": "A horta da vovó",
+      "texto": [
+        "A vovó Lúcia tem uma horta no quintal. Lá ela planta alface, cenoura e tomate.",
+        "Todo dia, Ana ajuda a vovó a regar as plantas. Ana adora ver as cenouras crescendo."
+      ],
+      "perguntas": [
+        { "pergunta": "Onde fica a horta?", "alternativas": ["No quintal", "Na escola", "Na praça"] },
+        { "pergunta": "Quem ajuda a vovó?", "alternativas": ["Ana", "O vovô", "A professora"] },
+        { "pergunta": "O que Ana faz para ajudar?", "alternativas": ["Rega as plantas", "Colhe as frutas", "Varre a casa"] }
+      ]
+    },
+    {
+      "titulo": "Dia de chuva",
+      "texto": [
+        "Choveu o dia inteiro. Pedro não pôde jogar bola no parque.",
+        "Então ele montou uma cabana com lençóis na sala e leu histórias com uma lanterna.",
+        "— Foi o melhor dia de chuva! — disse Pedro."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que Pedro não jogou bola no parque?", "alternativas": ["Porque choveu", "Porque estava doente", "Porque perdeu a bola"] },
+        { "pergunta": "Com o que Pedro fez a cabana?", "alternativas": ["Com lençóis", "Com caixas", "Com galhos"] },
+        { "pergunta": "Como Pedro se sentiu no fim do dia?", "alternativas": ["Feliz", "Triste", "Bravo"] }
+      ]
+    },
+    {
+      "titulo": "O joão-de-barro",
+      "texto": [
+        "O joão-de-barro é um passarinho que constrói a própria casa. Ele usa barro, palha e água.",
+        "A casinha fica pronta em alguns dias e parece um pequeno forno. Por dentro, tem um corredor que protege os filhotes do vento."
+      ],
+      "perguntas": [
+        { "pergunta": "O que o joão-de-barro usa para construir a casa?", "alternativas": ["Barro, palha e água", "Pedras e areia", "Folhas e flores"] },
+        { "pergunta": "Com o que a casinha do joão-de-barro se parece?", "alternativas": ["Com um forno", "Com um barco", "Com um chapéu"] },
+        { "pergunta": "Para que serve o corredor dentro da casinha?", "alternativas": ["Para proteger os filhotes do vento", "Para guardar comida", "Para o passarinho cantar"] }
+      ]
+    },
+    {
+      "titulo": "A festa surpresa",
+      "texto": [
+        "Era aniversário do Léo. Os amigos combinaram uma surpresa e se esconderam atrás do muro com balões coloridos.",
+        "Quando Léo chegou, todos gritaram:",
+        "— Surpresa!",
+        "Léo levou um susto e depois deu muitas risadas."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que os amigos fizeram a festa?", "alternativas": ["Era aniversário do Léo", "Era Natal", "Era o primeiro dia de aula"] },
+        { "pergunta": "Onde os amigos se esconderam?", "alternativas": ["Atrás do muro", "Debaixo da mesa", "Dentro do carro"] },
+        { "pergunta": "O que Léo fez depois do susto?", "alternativas": ["Deu muitas risadas", "Chorou", "Saiu correndo"] }
+      ]
+    },
+    {
+      "titulo": "A tartaruga marinha",
+      "texto": [
+        "As tartarugas marinhas vivem no mar, mas botam seus ovos na areia da praia.",
+        "A mamãe tartaruga cava um buraco, coloca os ovos e cobre tudo com areia. Quando os filhotes nascem, eles correm direto para o mar."
+      ],
+      "perguntas": [
+        { "pergunta": "Onde as tartarugas marinhas botam seus ovos?", "alternativas": ["Na areia da praia", "No fundo do mar", "Em cima das pedras"] },
+        { "pergunta": "O que a mamãe tartaruga faz depois de colocar os ovos?", "alternativas": ["Cobre tudo com areia", "Leva os ovos para o mar", "Vai dormir em cima deles"] },
+        { "pergunta": "Para onde os filhotes vão quando nascem?", "alternativas": ["Para o mar", "Para a floresta", "Para um rio"] }
+      ]
+    },
+    {
+      "titulo": "O bilhete",
+      "texto": [
+        "Bia, fui ao mercado. Volto às 5 horas.",
+        "Tem bolo de milho no forno. Não esqueça de dar comida ao peixinho!",
+        "Beijos, mamãe."
+      ],
+      "perguntas": [
+        { "pergunta": "Quem escreveu o bilhete?", "alternativas": ["A mãe da Bia", "A Bia", "A professora"] },
+        { "pergunta": "Onde está o bolo?", "alternativas": ["No forno", "Na geladeira", "Na mesa"] },
+        { "pergunta": "O que a Bia não pode esquecer?", "alternativas": ["Dar comida ao peixinho", "Fazer a lição", "Arrumar a cama"] },
+        { "pergunta": "A que horas a mamãe vai voltar?", "alternativas": ["Às 5 horas", "Às 3 horas", "Às 8 horas"] }
+      ]
+    },
+    {
+      "titulo": "Teco se perdeu",
+      "texto": [
+        "Teco é um cachorro muito curioso. Um dia, ele seguiu uma borboleta até o fim da rua e se perdeu.",
+        "Teco ficou com medo e começou a latir. A vizinha, dona Rosa, reconheceu Teco pela coleira vermelha e levou o cachorrinho de volta para casa."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que Teco se perdeu?", "alternativas": ["Ele seguiu uma borboleta", "Ele correu atrás de um gato", "Ele fugiu da chuva"] },
+        { "pergunta": "Como dona Rosa reconheceu Teco?", "alternativas": ["Pela coleira vermelha", "Pelo latido", "Pelo tamanho"] },
+        { "pergunta": "Como Teco se sentiu quando se perdeu?", "alternativas": ["Com medo", "Alegre", "Com sono"] },
+        { "pergunta": "Qual palavra o texto usa para descrever Teco?", "alternativas": ["Curioso", "Preguiçoso", "Bravo"] }
+      ]
+    },
+    {
+      "titulo": "Adivinhas",
+      "texto": [
+        "1. Tenho asas, mas não sou pássaro. Já fui uma lagarta. Quem sou eu?",
+        "2. Tenho dentes, mas não mordo ninguém. Ajudo a arrumar o cabelo. Quem sou eu?",
+        "3. Quanto mais eu seco, mais molhada eu fico. Quem sou eu?"
+      ],
+      "perguntas": [
+        { "pergunta": "Qual é a resposta da adivinha 1?", "alternativas": ["A borboleta", "A abelha", "O morcego"] },
+        { "pergunta": "Qual é a resposta da adivinha 2?", "alternativas": ["O pente", "A escova de dentes", "O garfo"] },
+        { "pergunta": "Qual é a resposta da adivinha 3?", "alternativas": ["A toalha", "A chuva", "O guarda-chuva"] }
+      ]
+    },
+    {
+      "titulo": "O piquenique",
+      "texto": [
+        "No sábado, a família Souza fez um piquenique no parque. Levaram sanduíches, frutas e suco de uva.",
+        "Eles estenderam uma toalha xadrez embaixo de uma árvore grande. De repente, apareceram formigas! Elas marcharam em fila até o pote de açúcar.",
+        "Todos riram e mudaram a toalha de lugar."
+      ],
+      "perguntas": [
+        { "pergunta": "Em que dia foi o piquenique?", "alternativas": ["No sábado", "No domingo", "Na segunda-feira"] },
+        { "pergunta": "Onde a família estendeu a toalha?", "alternativas": ["Embaixo de uma árvore grande", "Perto do lago", "No meio da quadra"] },
+        { "pergunta": "O que as formigas queriam?", "alternativas": ["O açúcar", "O suco de uva", "Os sanduíches"] },
+        { "pergunta": "O que a família fez por causa das formigas?", "alternativas": ["Mudou a toalha de lugar", "Foi embora para casa", "Jogou a comida fora"] }
+      ]
+    },
+    {
+      "titulo": "A Lua",
+      "texto": [
+        "A Lua é o satélite natural da Terra. Ela não tem luz própria: brilha porque reflete a luz do Sol.",
+        "A cada noite, vemos a Lua de um jeito diferente. Essas formas se chamam fases da Lua: nova, crescente, cheia e minguante."
+      ],
+      "perguntas": [
+        { "pergunta": "Por que a Lua brilha?", "alternativas": ["Porque reflete a luz do Sol", "Porque tem luz própria", "Porque é feita de fogo"] },
+        { "pergunta": "Quantas fases da Lua o texto apresenta?", "alternativas": ["Quatro", "Duas", "Sete"] },
+        { "pergunta": "Qual destas palavras é uma fase da Lua?", "alternativas": ["Cheia", "Quente", "Azul"] }
+      ]
+    },
+    {
+      "titulo": "Convite",
+      "texto": [
+        "Você está convidado para a Festa Junina da Escola Arco-Íris!",
+        "Dia: 24 de junho. Horário: das 15h às 19h.",
+        "Teremos quadrilha, pipoca, pescaria e muita alegria. Venha com roupa caipira!"
+      ],
+      "perguntas": [
+        { "pergunta": "Que festa é essa?", "alternativas": ["Festa junina", "Festa de aniversário", "Festa de Natal"] },
+        { "pergunta": "Em que dia vai ser a festa?", "alternativas": ["24 de junho", "15 de junho", "19 de junho"] },
+        { "pergunta": "Como os convidados devem ir vestidos?", "alternativas": ["Com roupa caipira", "De pijama", "Com fantasia de super-herói"] },
+        { "pergunta": "Para que serve este texto?", "alternativas": ["Para convidar pessoas para uma festa", "Para ensinar uma receita", "Para contar uma história de fadas"] }
+      ]
+    },
+    {
+      "titulo": "Vitamina de banana",
+      "texto": [
+        "Ingredientes: 2 bananas, 1 copo de leite e 1 colher de mel.",
+        "Modo de fazer:",
+        "1. Peça a um adulto para ajudar.",
+        "2. Descasque as bananas e corte em pedaços.",
+        "3. Coloque tudo no liquidificador.",
+        "4. Bata por um minuto e sirva gelado."
+      ],
+      "perguntas": [
+        { "pergunta": "Quantas bananas a receita usa?", "alternativas": ["2", "1", "3"] },
+        { "pergunta": "Qual é o primeiro passo da receita?", "alternativas": ["Pedir ajuda a um adulto", "Ligar o liquidificador", "Descascar as bananas"] },
+        { "pergunta": "Que tipo de texto é este?", "alternativas": ["Uma receita", "Um poema", "Uma carta"] }
+      ]
+    },
+    {
+      "titulo": "O menino e a pipa",
+      "texto": [
+        "Caio ganhou uma pipa amarela do avô. Correu pelo campo até ela subir bem alto.",
+        "Mas o vento ficou forte, e a linha arrebentou. A pipa voou para longe. Caio ficou triste, mas o avô sorriu:",
+        "— Vamos fazer outra juntos, ainda mais bonita!",
+        "Naquela tarde, os dois fizeram uma pipa azul com uma rabiola bem comprida."
+      ],
+      "perguntas": [
+        { "pergunta": "Quem deu a pipa amarela para Caio?", "alternativas": ["O avô", "O pai", "Um amigo"] },
+        { "pergunta": "Por que a pipa voou para longe?", "alternativas": ["A linha arrebentou", "Caio soltou a linha", "Um passarinho levou a pipa"] },
+        { "pergunta": "Qual era a cor da pipa nova?", "alternativas": ["Azul", "Amarela", "Verde"] },
+        { "pergunta": "O que o avô ensinou para Caio?", "alternativas": ["Que dá para resolver o problema juntos", "Que soltar pipa é perigoso", "Que não se deve brincar no campo"] }
+      ]
+    },
+    {
+      "titulo": "O vento", "formato": "versos",
+      "texto": [
+        "O vento passa ligeiro,",
+        "mexe a saia da menina,",
+        "balança o coqueiro inteiro",
+        "e assobia na esquina.",
+        "Ninguém nunca viu seu rosto,",
+        "ninguém sabe onde ele mora:",
+        "ele chega sem aviso",
+        "e sem dar tchau vai embora."
+      ],
+      "perguntas": [
+        { "pergunta": "O que o vento faz com o coqueiro?", "alternativas": ["Balança", "Derruba", "Pinta"] },
+        { "pergunta": "Por que ninguém nunca viu o rosto do vento?", "alternativas": ["Porque o vento é invisível", "Porque ele usa máscara", "Porque ele só sai de noite"] },
+        { "pergunta": "Qual palavra rima com “menina”?", "alternativas": ["Esquina", "Ligeiro", "Rosto"] }
+      ]
+    }
+  ]
+}

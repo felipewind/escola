@@ -3,6 +3,7 @@ import * as progresso from './progresso.js';
 import * as audio from './audio.js';
 import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js';
 import { mapa } from './jornada.js';
+import { obterEtapa } from './portugues.js';
 import * as soma from './explicacoes/soma.js';
 import * as subtracao from './explicacoes/subtracao.js';
 import * as multiplicacao from './explicacoes/multiplicacao.js';
@@ -247,14 +248,8 @@ function telaExercicio(id, atividadeId, materiaId, etapa) {
   const { p, a, m, t, base, nivel } = c;
   const prog = progresso.obterProgresso(p.id, a.id, m.id);
   if (!(etapa >= 1 && etapa <= TOTAL_ETAPAS) || etapa > prog.etapaAtual) return ir(base);
-  if (m.id !== 'matematica') {
-    return render(`
-      <a class="voltar" href="${base}">← Mapa</a>
-      <h1>Etapa ${etapa}</h1>
-      <p class="aviso" data-ouvir="As leituras de Português estão chegando. Volte em breve!">As leituras de Português estão chegando. Volte em breve!</p>`);
-  }
+  if (m.id === 'portugues') return telaPortugues(c, etapa, prog);
   const ex = gerarExercicio(nivel, etapa);
-  const jaFeita = prog.concluidas.includes(etapa);
   const alts = ex.alternativas;
   const falaAlt = `As alternativas são: ${alts.slice(0, -1).join(', ')} ou ${alts.at(-1)}.`;
   render(`
@@ -269,50 +264,14 @@ function telaExercicio(id, atividadeId, materiaId, etapa) {
     <div class="acoes" id="acoes"><button type="button" class="btn sec" id="btn-explica">💡 Como funciona?</button></div>
     <div class="explica oculto" id="explica" role="dialog" aria-modal="true" aria-label="Como funciona"></div>`);
 
-  const fb = document.getElementById('feedback');
-  const acoes = document.getElementById('acoes');
   const lacuna = app.querySelector('.lacuna');
-  const botoes = [...app.querySelectorAll('.alt')];
-  let erros = 0, terminou = false, viuExplicacao = false;
-
-  function dizer(texto) { if (audio.ativo()) audio.falar(texto); }
-
-  botoes.forEach(btn => btn.addEventListener('click', () => {
-    if (terminou || btn.disabled) return;
-    if (Number(btn.dataset.v) === ex.resposta) {
-      terminou = true;
-      btn.classList.add('certa');
-      botoes.forEach(b => { if (b !== btn) b.disabled = true; });
-      lacuna.textContent = ex.resposta;
-      lacuna.classList.add('certa');
-      app.querySelector('.ex-mascote').classList.add('comemora');
-      const pontos = jaFeita ? 0 : erros >= 2 ? 2 : erros === 1 || viuExplicacao ? 5 : 10;
-      progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: true, pontos });
-      const marco = etapa % 10 === 0 && !jaFeita;
-      if (marco) progresso.adicionarRecompensa(p.id, `${a.id}/${m.id}/marco-${etapa}`);
-      const frase = erros >= 2 ? 'Isso! Agora você sabe.' : t.acertos[etapa % t.acertos.length];
-      fb.className = 'feedback acerto';
-      fb.innerHTML = `${frase}${pontos ? ` <b>+${pontos} pontos</b>` : ''}${marco ? `<br>${t.marco}` : ''}`;
-      dizer(`${frase}${marco ? ' ' + t.marco.replace(/[^\p{L}\p{N}\s!.,]/gu, '') : ''}`);
-      acoes.innerHTML = etapa < TOTAL_ETAPAS
-        ? `<a class="btn" href="${base}/${etapa + 1}">Próxima etapa ▶</a><a class="btn sec" href="${base}">Ver mapa</a>`
-        : `<a class="btn" href="${base}">🏆 Ver a jornada completa</a>`;
-      acoes.querySelector('a').focus();
-    } else {
-      erros++;
-      btn.disabled = true;
-      btn.classList.add('errada');
-      progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: false });
-      fb.className = 'feedback erro';
-      if (erros >= 2) {
-        botoes.find(b => Number(b.dataset.v) === ex.resposta).classList.add('mostra-certa');
-        fb.textContent = `A resposta certa é ${ex.resposta}. Veja em "Como funciona?" e depois toque nela para continuar.`;
-      } else {
-        fb.textContent = t.erro;
-      }
-      dizer(fb.textContent);
-    }
-  }));
+  let viuExplicacao = false;
+  responder(c, etapa, prog, {
+    certa: String(ex.resposta),
+    ajudou: () => viuExplicacao,
+    aoAcertar: () => { lacuna.textContent = ex.resposta; lacuna.classList.add('certa'); },
+    dicaErro: `A resposta certa é ${ex.resposta}. Veja em "Como funciona?" e depois toque nela para continuar.`,
+  });
 
   // Explicação animada.
   const painel = document.getElementById('explica');
@@ -345,6 +304,102 @@ function telaExercicio(id, atividadeId, materiaId, etapa) {
     if (acao === 'fechar' || e.target === painel) fecharExplicacao();
   });
   painel.addEventListener('keydown', e => { if (e.key === 'Escape') fecharExplicacao(); });
+}
+
+// Liga as alternativas (.alt com data-v) de um exercício: acerto, erro, pontos e avanço.
+function responder(c, etapa, prog, { certa, ajudou = () => false, aoAcertar = () => {}, dicaErro }) {
+  const { p, a, m, t, base } = c;
+  const jaFeita = prog.concluidas.includes(etapa);
+  const fb = document.getElementById('feedback');
+  const acoes = document.getElementById('acoes');
+  const botoes = [...app.querySelectorAll('.alt')];
+  let erros = 0, terminou = false;
+  const dizer = texto => { if (audio.ativo()) audio.falar(texto); };
+
+  botoes.forEach(btn => btn.addEventListener('click', () => {
+    if (terminou || btn.disabled) return;
+    if (btn.dataset.v === certa) {
+      terminou = true;
+      btn.classList.add('certa');
+      botoes.forEach(b => { if (b !== btn) b.disabled = true; });
+      aoAcertar();
+      app.querySelector('.ex-mascote')?.classList.add('comemora');
+      const pontos = jaFeita ? 0 : erros >= 2 ? 2 : erros === 1 || ajudou() ? 5 : 10;
+      progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: true, pontos });
+      const marco = etapa % 10 === 0 && !jaFeita;
+      if (marco) progresso.adicionarRecompensa(p.id, `${a.id}/${m.id}/marco-${etapa}`);
+      const frase = erros >= 2 ? 'Isso! Agora você sabe.' : t.acertos[etapa % t.acertos.length];
+      fb.className = 'feedback acerto';
+      fb.innerHTML = `${frase}${pontos ? ` <b>+${pontos} pontos</b>` : ''}${marco ? `<br>${t.marco}` : ''}`;
+      dizer(`${frase}${marco ? ' ' + t.marco.replace(/[^\p{L}\p{N}\s!.,]/gu, '') : ''}`);
+      acoes.innerHTML = etapa < TOTAL_ETAPAS
+        ? `<a class="btn" href="${base}/${etapa + 1}">Próxima etapa ▶</a><a class="btn sec" href="${base}">Ver mapa</a>`
+        : `<a class="btn" href="${base}">🏆 Ver a jornada completa</a>`;
+      acoes.querySelector('a').focus({ preventScroll: true });
+      acoes.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } else {
+      erros++;
+      btn.disabled = true;
+      btn.classList.add('errada');
+      progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: false });
+      fb.className = 'feedback erro';
+      if (erros >= 2) {
+        botoes.find(b => b.dataset.v === certa).classList.add('mostra-certa');
+        fb.textContent = dicaErro;
+      } else {
+        fb.textContent = t.erro;
+      }
+      dizer(fb.textContent);
+    }
+  }));
+}
+
+function htmlTexto(texto) {
+  if (texto.formato === 'versos') {
+    const estrofes = texto.texto.join('\n').split('\n\n');
+    return estrofes.map(e => `<p class="versos">${e.split('\n').map(esc).join('<br>')}</p>`).join('');
+  }
+  return texto.texto.map(par => `<p>${esc(par)}</p>`).join('');
+}
+
+async function telaPortugues(c, etapa, prog) {
+  const { t, base, nivel } = c;
+  const hash = location.hash;
+  let e;
+  try {
+    e = await obterEtapa(nivel, etapa);
+  } catch {
+    e = null;
+  }
+  if (location.hash !== hash) return;
+  if (!e) {
+    return render(`
+      <a class="voltar" href="${base}">← Mapa</a>
+      <p class="aviso">Não consegui carregar o texto. Verifique a internet e tente de novo.</p>
+      <p class="centro"><a class="btn" href="javascript:location.reload()">Tentar de novo</a></p>`);
+  }
+  const alts = e.alternativas;
+  const falaTexto = `${e.texto.titulo}. ${e.texto.texto.filter(Boolean).join(' ')}`;
+  const falaPergunta = `${e.pergunta} ${alts.map((v, i) => `Alternativa ${i + 1}: ${v}.`).join(' ')}`;
+  render(`
+    <a class="voltar" href="${base}">← Mapa</a>
+    <p class="etapa-rotulo">Etapa ${etapa} de ${TOTAL_ETAPAS}${etapa % 10 === 0 ? ' · etapa especial!' : ''}</p>
+    <p class="dica">Texto ${e.numTexto} · pergunta ${e.numPergunta} de ${e.totalPerguntas}</p>
+    <article class="leitura">
+      <h2 data-ouvir="${esc(falaTexto)}">📖 ${esc(e.texto.titulo)}</h2>
+      ${htmlTexto(e.texto)}
+    </article>
+    <div class="pergunta">
+      <img class="mascote-anima ex-mascote" src="${t.img}" alt="">
+      <p data-ouvir="${esc(falaPergunta)}">${esc(e.pergunta)}</p>
+    </div>
+    <div class="alternativas texto">${alts.map((v, i) => `<button type="button" class="alt" data-v="${esc(v)}"><span class="letra">${'ABCD'[i]}</span>${esc(v)}</button>`).join('')}</div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="acoes" id="acoes"></div>`);
+  responder(c, etapa, prog, {
+    certa: e.resposta,
+    dicaErro: 'A resposta certa está brilhando. Leia o texto de novo e depois toque nela para continuar.',
+  });
 }
 
 async function telaAudio() {

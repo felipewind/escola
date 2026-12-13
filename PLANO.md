@@ -62,9 +62,9 @@ img/                    SVGs próprios (mascotes, mapa, ícones)
 - [x] Explicações animadas: soma, subtração, multiplicação, divisão
 
 ### Fase 3 — Português
-- [ ] 50 etapas do 3º ano (textos + perguntas)
-- [ ] 50 etapas do 6º ano (textos + perguntas)
-- [ ] Tela de leitura + pergunta com áudio
+- [x] 50 etapas do 3º ano (textos + perguntas)
+- [x] 50 etapas do 6º ano (textos + perguntas)
+- [x] Tela de leitura + pergunta com áudio
 
 ### Fase 4 — Recompensas e acabamento
 - [ ] Capivara: acessórios nos marcos
