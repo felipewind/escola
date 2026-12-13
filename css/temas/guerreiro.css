@@ -27,3 +27,12 @@ body[data-tema="guerreiro"] .mascote-anima { animation: aura 1.6s ease-in-out in
   0%, 100% { filter: drop-shadow(0 0 4px #3fa9f5); transform: translateY(0); }
   50% { filter: drop-shadow(0 0 14px #7fd6ff); transform: translateY(-4px); }
 }
+body[data-tema="guerreiro"] .mapa { --mapa-fundo: linear-gradient(#262347, #1a1830); --trilha: #f28c28; --trilha-borda: #4a4480; }
+body[data-tema="guerreiro"] .trilha { stroke-width: 6; stroke-dasharray: 10 8; }
+body[data-tema="guerreiro"] .no { border-color: #1d1b33; }
+body[data-tema="guerreiro"] .no.atual { box-shadow: 0 0 16px #7fd6ff; }
+body[data-tema="guerreiro"] .no.bloqueada { background: #3a3566; color: #8580b5; border-color: #2a2748; }
+body[data-tema="guerreiro"] .alt.errada { background: #4a2333; color: #ffb3c0; }
+body[data-tema="guerreiro"] .feedback.acerto { color: #5be39b; }
+body[data-tema="guerreiro"] .feedback.erro { color: #ff8a9a; }
+body[data-tema="guerreiro"] .explica-corpo .resultado { color: #ffd166; text-shadow: 0 0 10px rgba(242, 140, 40, .6); }

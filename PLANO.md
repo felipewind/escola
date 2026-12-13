@@ -56,10 +56,10 @@ img/                    SVGs próprios (mascotes, mapa, ícones)
 - [x] `audio.js` + tela de configuração de áudio
 
 ### Fase 2 — Jornada e Matemática
-- [ ] Mapa da jornada com 50 etapas (visual por tema)
-- [ ] Gerador de exercícios 3º ano e 6º ano
-- [ ] Tela de exercício com alternativas, acerto/erro e avanço
-- [ ] Explicações animadas: soma, subtração, multiplicação, divisão
+- [x] Mapa da jornada com 50 etapas (visual por tema)
+- [x] Gerador de exercícios 3º ano e 6º ano
+- [x] Tela de exercício com alternativas, acerto/erro e avanço
+- [x] Explicações animadas: soma, subtração, multiplicação, divisão
 
 ### Fase 3 — Português
 - [ ] 50 etapas do 3º ano (textos + perguntas)

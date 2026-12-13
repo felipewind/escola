@@ -1,6 +1,14 @@
 // Rotas (#hash) e telas.
 import * as progresso from './progresso.js';
 import * as audio from './audio.js';
+import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js';
+import { mapa } from './jornada.js';
+import * as soma from './explicacoes/soma.js';
+import * as subtracao from './explicacoes/subtracao.js';
+import * as multiplicacao from './explicacoes/multiplicacao.js';
+import * as divisao from './explicacoes/divisao.js';
+
+const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
 const app = document.getElementById('app');
 const cssTema = document.getElementById('css-tema');
@@ -20,11 +28,19 @@ const TEMAS = {
     nome: 'Capivara', img: 'img/capivara.svg',
     ola: p => `Oi, ${p.nome}! Que bom te ver. Vamos aprender juntos?`,
     materia: 'Escolha a matéria e bora passear pela trilha!',
+    mapa: 'Trilha do Lago',
+    acertos: ['Muito bem!', 'Arrasou!', 'Isso mesmo!', 'Que capivara esperta!', 'Mandou bem!'],
+    erro: 'Quase! Respira fundo e tenta de novo.',
+    marco: 'Você abriu um baú do tesouro! 🎁',
   },
   guerreiro: {
     nome: 'Guerreiro', img: 'img/guerreiro.svg',
     ola: p => `${p.nomeGuerreiro || p.nome}, seu treino começa agora! Cada acerto aumenta seu poder!`,
     materia: 'Escolha sua arena de treino!',
+    mapa: 'Caminho do Treino',
+    acertos: ['Golpe certeiro!', 'Seu poder aumentou!', 'Acertou em cheio!', 'Treino perfeito!', 'Energia no máximo!'],
+    erro: 'Foi por pouco! Concentre a energia e tente de novo.',
+    marco: 'Você ganhou um cristal de poder! 💎',
   },
 };
 
@@ -42,13 +58,17 @@ function aplicarTema(tema) {
   }
 }
 
+// Adiciona ▶️ em tudo que tiver data-ouvir.
+function ativarOuvir(raiz) {
+  raiz.querySelectorAll('[data-ouvir]').forEach(el => {
+    el.append(audio.botaoOuvir(el.dataset.ouvir || el.textContent));
+  });
+}
+
 function render(html) {
   audio.parar();
   app.innerHTML = html;
-  // Adiciona ▶️ em tudo que tiver data-ouvir.
-  app.querySelectorAll('[data-ouvir]').forEach(el => {
-    el.append(audio.botaoOuvir(el.dataset.ouvir || el.textContent));
-  });
+  ativarOuvir(app);
   app.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
@@ -189,20 +209,142 @@ function telaMaterias(id, atividadeId) {
     </div>`);
 }
 
-function telaJornada(id, atividadeId, materiaId) {
+function contexto(id, atividadeId, materiaId) {
   const p = comPerfil(id);
-  if (!p) return;
+  if (!p) return null;
   const a = ATIVIDADES.find(x => x.id === atividadeId);
   const m = MATERIAS.find(x => x.id === materiaId);
-  if (!a || !m) return ir(`#/p/${id}`);
+  if (!a || !m) { ir(`#/p/${id}`); return null; }
+  return { p, a, m, t: TEMAS[p.tema], base: `#/p/${p.id}/${a.id}/${m.id}`, nivel: a.id.startsWith('3') ? 3 : 6 };
+}
+
+function telaJornada(id, atividadeId, materiaId) {
+  const c = contexto(id, atividadeId, materiaId);
+  if (!c) return;
+  const { p, a, m, t, base } = c;
   const prog = progresso.obterProgresso(p.id, a.id, m.id);
+  const feitas = prog.concluidas.length;
+  const completa = prog.etapaAtual > TOTAL_ETAPAS;
   render(`
     <a class="voltar" href="#/p/${p.id}/${a.id}">← Matérias</a>
     <h1>${m.emoji} ${m.nome}</h1>
-    <div class="aviso">
-      <p data-ouvir="A jornada está sendo preparada. Volte em breve!">A jornada está sendo preparada. Volte em breve!</p>
-      <p class="dica">Etapa atual: ${Math.min(prog.etapaAtual, 50)} de 50</p>
-    </div>`);
+    <p class="dica">${t.mapa} · ${a.nome}</p>
+    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${TOTAL_ETAPAS}" aria-valuenow="${feitas}">
+      <span style="width:${(feitas / TOTAL_ETAPAS) * 100}%"></span>
+    </div>
+    <p class="dica">${feitas} de ${TOTAL_ETAPAS} etapas · ⭐ ${prog.pontos} pontos</p>
+    ${completa
+      ? `<p class="aviso" data-ouvir="Parabéns! Você completou a jornada inteira!">🏆 Parabéns! Você completou a jornada inteira!</p>`
+      : `<p class="centro"><a class="btn" href="${base}/${prog.etapaAtual}">${prog.etapaAtual === 1 ? 'Começar' : 'Continuar'}: etapa ${prog.etapaAtual} ▶</a></p>`}
+    ${mapa({ total: TOTAL_ETAPAS, etapaAtual: prog.etapaAtual, concluidas: prog.concluidas, tema: p.tema, mascote: t.img, href: e => `${base}/${e}` })}`);
+  const atual = document.getElementById('no-atual');
+  if (atual && prog.etapaAtual > 5) atual.scrollIntoView({ block: 'center' });
+}
+
+function telaExercicio(id, atividadeId, materiaId, etapa) {
+  const c = contexto(id, atividadeId, materiaId);
+  if (!c) return;
+  const { p, a, m, t, base, nivel } = c;
+  const prog = progresso.obterProgresso(p.id, a.id, m.id);
+  if (!(etapa >= 1 && etapa <= TOTAL_ETAPAS) || etapa > prog.etapaAtual) return ir(base);
+  if (m.id !== 'matematica') {
+    return render(`
+      <a class="voltar" href="${base}">← Mapa</a>
+      <h1>Etapa ${etapa}</h1>
+      <p class="aviso" data-ouvir="As leituras de Português estão chegando. Volte em breve!">As leituras de Português estão chegando. Volte em breve!</p>`);
+  }
+  const ex = gerarExercicio(nivel, etapa);
+  const jaFeita = prog.concluidas.includes(etapa);
+  const alts = ex.alternativas;
+  const falaAlt = `As alternativas são: ${alts.slice(0, -1).join(', ')} ou ${alts.at(-1)}.`;
+  render(`
+    <a class="voltar" href="${base}">← Mapa</a>
+    <p class="etapa-rotulo">Etapa ${etapa} de ${TOTAL_ETAPAS}${etapa % 10 === 0 ? ' · etapa especial!' : ''}</p>
+    <div class="exercicio">
+      <img class="mascote-anima ex-mascote" src="${t.img}" alt="">
+      <p class="enunciado" data-ouvir="${esc(`${ex.fala} ${falaAlt}`)}">${ex.enunciado.replace('?', '<span class="lacuna">?</span>')}</p>
+    </div>
+    <div class="alternativas">${alts.map(v => `<button type="button" class="alt" data-v="${v}">${v}</button>`).join('')}</div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="acoes" id="acoes"><button type="button" class="btn sec" id="btn-explica">💡 Como funciona?</button></div>
+    <div class="explica oculto" id="explica" role="dialog" aria-modal="true" aria-label="Como funciona"></div>`);
+
+  const fb = document.getElementById('feedback');
+  const acoes = document.getElementById('acoes');
+  const lacuna = app.querySelector('.lacuna');
+  const botoes = [...app.querySelectorAll('.alt')];
+  let erros = 0, terminou = false, viuExplicacao = false;
+
+  function dizer(texto) { if (audio.ativo()) audio.falar(texto); }
+
+  botoes.forEach(btn => btn.addEventListener('click', () => {
+    if (terminou || btn.disabled) return;
+    if (Number(btn.dataset.v) === ex.resposta) {
+      terminou = true;
+      btn.classList.add('certa');
+      botoes.forEach(b => { if (b !== btn) b.disabled = true; });
+      lacuna.textContent = ex.resposta;
+      lacuna.classList.add('certa');
+      app.querySelector('.ex-mascote').classList.add('comemora');
+      const pontos = jaFeita ? 0 : erros >= 2 ? 2 : erros === 1 || viuExplicacao ? 5 : 10;
+      progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: true, pontos });
+      const marco = etapa % 10 === 0 && !jaFeita;
+      if (marco) progresso.adicionarRecompensa(p.id, `${a.id}/${m.id}/marco-${etapa}`);
+      const frase = erros >= 2 ? 'Isso! Agora você sabe.' : t.acertos[etapa % t.acertos.length];
+      fb.className = 'feedback acerto';
+      fb.innerHTML = `${frase}${pontos ? ` <b>+${pontos} pontos</b>` : ''}${marco ? `<br>${t.marco}` : ''}`;
+      dizer(`${frase}${marco ? ' ' + t.marco.replace(/[^\p{L}\p{N}\s!.,]/gu, '') : ''}`);
+      acoes.innerHTML = etapa < TOTAL_ETAPAS
+        ? `<a class="btn" href="${base}/${etapa + 1}">Próxima etapa ▶</a><a class="btn sec" href="${base}">Ver mapa</a>`
+        : `<a class="btn" href="${base}">🏆 Ver a jornada completa</a>`;
+      acoes.querySelector('a').focus();
+    } else {
+      erros++;
+      btn.disabled = true;
+      btn.classList.add('errada');
+      progresso.registrarResposta(p.id, a.id, m.id, { etapa, acertou: false });
+      fb.className = 'feedback erro';
+      if (erros >= 2) {
+        botoes.find(b => Number(b.dataset.v) === ex.resposta).classList.add('mostra-certa');
+        fb.textContent = `A resposta certa é ${ex.resposta}. Veja em "Como funciona?" e depois toque nela para continuar.`;
+      } else {
+        fb.textContent = t.erro;
+      }
+      dizer(fb.textContent);
+    }
+  }));
+
+  // Explicação animada.
+  const painel = document.getElementById('explica');
+  function abrirExplicacao() {
+    viuExplicacao = true;
+    audio.parar();
+    const { html, fala } = EXPLICACOES[ex.op].explicar({ ...ex, tema: p.tema });
+    painel.innerHTML = `
+      <div class="explica-caixa">
+        <h2 data-ouvir="${esc(fala)}">💡 Como funciona?</h2>
+        <div class="explica-corpo">${html}</div>
+        <div class="acoes">
+          <button type="button" class="btn sec" data-acao="repetir">🔁 Ver de novo</button>
+          <button type="button" class="btn" data-acao="fechar">Entendi!</button>
+        </div>
+      </div>`;
+    ativarOuvir(painel);
+    painel.classList.remove('oculto');
+    painel.querySelector('[data-acao=fechar]').focus({ preventScroll: true });
+  }
+  function fecharExplicacao() {
+    audio.parar();
+    painel.classList.add('oculto');
+    painel.innerHTML = '';
+  }
+  document.getElementById('btn-explica').addEventListener('click', abrirExplicacao);
+  painel.addEventListener('click', e => {
+    const acao = e.target.closest('[data-acao]')?.dataset.acao;
+    if (acao === 'repetir') abrirExplicacao();
+    if (acao === 'fechar' || e.target === painel) fecharExplicacao();
+  });
+  painel.addEventListener('keydown', e => { if (e.key === 'Escape') fecharExplicacao(); });
 }
 
 async function telaAudio() {
@@ -269,6 +411,7 @@ function rotear() {
   if (rota === 'p' && args.length === 1) return telaMenu(args[0]);
   if (rota === 'p' && args.length === 2) return telaMaterias(args[0], args[1]);
   if (rota === 'p' && args.length === 3) return telaJornada(args[0], args[1], args[2]);
+  if (rota === 'p' && args.length === 4) return telaExercicio(args[0], args[1], args[2], Number(args[3]));
   ir('#/');
 }
 

@@ -15,3 +15,4 @@ body[data-tema="capivara"] {
   background-attachment: fixed;
 }
 body[data-tema="capivara"] h1 { color: #6b4a2f; }
+body[data-tema="capivara"] .mapa { --mapa-fundo: linear-gradient(#dff1df, #cde8d0); --trilha: #f6e7c8; --trilha-borda: #d9bf92; }
