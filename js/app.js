@@ -1,16 +1,16 @@
 // Rotas (#hash) e telas.
-import * as progresso from './progresso.js?v=0.1.0-rc.1';
-import * as audio from './audio.js?v=0.1.0-rc.1';
-import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-rc.1';
-import { mapa } from './jornada.js?v=0.1.0-rc.1';
-import { obterEtapa } from './portugues.js?v=0.1.0-rc.1';
-import * as rec from './recompensas.js?v=0.1.0-rc.1';
-import * as soma from './explicacoes/soma.js?v=0.1.0-rc.1';
-import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-rc.1';
-import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-rc.1';
-import * as divisao from './explicacoes/divisao.js?v=0.1.0-rc.1';
+import * as progresso from './progresso.js?v=0.1.0-rc.2';
+import * as audio from './audio.js?v=0.1.0-rc.2';
+import { gerarExercicio, TOTAL_ETAPAS } from './matematica.js?v=0.1.0-rc.2';
+import { mapa } from './jornada.js?v=0.1.0-rc.2';
+import { obterEtapa } from './portugues.js?v=0.1.0-rc.2';
+import * as rec from './recompensas.js?v=0.1.0-rc.2';
+import * as soma from './explicacoes/soma.js?v=0.1.0-rc.2';
+import * as subtracao from './explicacoes/subtracao.js?v=0.1.0-rc.2';
+import * as multiplicacao from './explicacoes/multiplicacao.js?v=0.1.0-rc.2';
+import * as divisao from './explicacoes/divisao.js?v=0.1.0-rc.2';
 
-export const VERSAO = '0.1.0-rc.1';
+export const VERSAO = '0.1.0-rc.2';
 
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
@@ -591,3 +591,19 @@ function rotear() {
 window.addEventListener('hashchange', rotear);
 atualizarBotaoAudio();
 rotear();
+
+// ---------- App instalável (PWA) ----------
+
+if ('serviceWorker' in navigator) {
+  // Quando uma versão nova assume o controle, recarrega uma vez para usar só arquivos da versão nova.
+  const tinhaControle = !!navigator.serviceWorker.controller;
+  let recarregou = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!tinhaControle || recarregou) return;
+    recarregou = true;
+    location.reload();
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`sw.js?v=${VERSAO}`, { updateViaCache: 'none' }).catch(() => {});
+  });
+}

@@ -1,6 +1,6 @@
 // Recompensas dos temas: acessórios da Capivara; poder, transformações e cristais do Guerreiro.
 // Tudo é calculado a partir do progresso (pontos e marcos), sem dados extras salvos.
-import * as progresso from './progresso.js?v=0.1.0-rc.1';
+import * as progresso from './progresso.js?v=0.1.0-rc.2';
 
 export const JORNADAS = [
   { id: '3ano-ferias/matematica', nome: '3º ano · Matemática', cor: '#3fa9f5', claro: '#bfe6ff' },

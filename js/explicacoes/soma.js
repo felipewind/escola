@@ -1,5 +1,5 @@
 // Explicação animada da soma.
-import { nomes, item, aparece, passos, contaArmada, casa, relogio } from './comum.js?v=0.1.0-rc.1';
+import { nomes, item, aparece, passos, contaArmada, casa, relogio } from './comum.js?v=0.1.0-rc.2';
 
 export function explicar({ a, b, tema }) {
   const n = nomes(tema);

@@ -72,6 +72,10 @@ img/                    SVGs próprios (mascotes, mapa, ícones)
 - [x] Tela de pontuação/histórico
 - [x] Revisão em celular e computador
 
+### Fase 5 — App instalável (PWA)
+- [x] Manifest, ícones (192, 512 e maskable) e tema de cor
+- [x] Service worker com cache por versão, funciona sem internet e troca para versão nova sozinho
+
 ## Futuro
 - Mais módulos além de "Férias" e mais exercícios.
 - Migrar progresso para Cloudflare (D1).
