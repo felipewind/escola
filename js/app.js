@@ -8,8 +8,6 @@ import * as subtracao from './explicacoes/subtracao.js';
 import * as multiplicacao from './explicacoes/multiplicacao.js';
 import * as divisao from './explicacoes/divisao.js';
 
-export const VERSAO = '0.1.0';
-
 const EXPLICACOES = { soma, subtracao, multiplicacao, divisao };
 
 const app = document.getElementById('app');
@@ -56,7 +54,7 @@ function aplicarTema(tema) {
   if (!TEMAS[tema]) tema = 'capivara';
   if (document.body.dataset.tema !== tema) {
     document.body.dataset.tema = tema;
-    cssTema.href = `css/temas/${tema}.css`;
+    cssTema.href = `css/temas/${tema}.css?v=0.1.0`;
   }
 }
 
@@ -98,8 +96,7 @@ function telaPerfis() {
       <a class="cartao novo" href="#/novo">
         <span class="mais">+</span><span class="titulo">Novo perfil</span>
       </a>
-    </div>
-    <p class="versao">versão ${VERSAO}</p>`);
+    </div>`);
 }
 
 function telaNovoPerfil() {
